@@ -1,0 +1,305 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- System surfaces -->
+    <string name="channel_guard">الحارس</string>
+    <string name="listener_label">Holdfast (يلاحظ الإشعارات المتأخرة)</string>
+    <string name="anchor_label">Holdfast (حماية أقوى)</string>
+    <string name="anchor_description">يمنح Holdfast مرتبة أعلى كي لا يغلقه الهاتف. لا يرى شاشتك ولا يفعل شيئًا آخر.</string>
+    <plurals name="note_holding">
+        <item quantity="zero">لا يعمل أي تطبيق محميّ الآن</item>
+        <item quantity="one">يحمي تطبيقًا واحدًا</item>
+        <item quantity="two">يحمي تطبيقين</item>
+        <item quantity="few">يحمي %d تطبيقات</item>
+        <item quantity="many">يحمي %d تطبيقًا</item>
+        <item quantity="other">يحمي %d تطبيق</item>
+    </plurals>
+
+    <string name="channel_stuck">تطبيقات لا يفتحها غيرك</string>
+    <plurals name="stuck_title">
+        <item quantity="zero">لا تطبيقات مغلقة</item>
+        <item quantity="one">%2$s مغلق</item>
+        <item quantity="two">تطبيقان مغلقان</item>
+        <item quantity="few">%1$d تطبيقات مغلقة</item>
+        <item quantity="many">%1$d تطبيقًا مغلقًا</item>
+        <item quantity="other">%1$d تطبيق مغلق</item>
+    </plurals>
+    <string name="stuck_text">لم يسمح الهاتف لـ Holdfast بفتحه من جديد. اضغط لفتحه.</string>
+
+    <!-- Common -->
+    <string name="back">رجوع</string>
+    <string name="settings">الإعدادات</string>
+    <string name="add_apps">إضافة تطبيقات</string>
+    <string name="choose_apps">اختر التطبيقات</string>
+
+    <!-- Home: the big card -->
+    <string name="hero_looking">جارٍ فحص تطبيقاتك…</string>
+    <string name="hero_setup_title">بقيت خطوة واحدة</string>
+    <string name="hero_setup_text">لا يسمح أندرويد إلا لك، صاحب الهاتف، بأن تمنح تطبيقًا حق حماية تطبيقات أخرى. يستغرق ذلك نحو دقيقة، ويبقى بعد إعادة التشغيل.</string>
+    <string name="hero_setup_button">ابدأ التجهيز</string>
+    <string name="hero_empty_title">ما التطبيقات التي يجب ألا تُغلق أبدًا؟</string>
+    <string name="hero_empty_text">ابدأ بتطبيقات المراسلة. كل تطبيق تحميه يستهلك قليلًا من البطارية، فاترك ما يمكنه الانتظار.</string>
+    <plurals name="hero_all_running">
+        <item quantity="zero">لا توجد تطبيقات</item>
+        <item quantity="one">تطبيقك يعمل</item>
+        <item quantity="two">التطبيقان يعملان</item>
+        <item quantity="few">كل التطبيقات الـ%d تعمل</item>
+        <item quantity="many">كل التطبيقات الـ%d تعمل</item>
+        <item quantity="other">كل التطبيقات الـ%d تعمل</item>
+    </plurals>
+    <string name="hero_some_running">يعمل %1$d من %2$d من التطبيقات</string>
+    <plurals name="hero_closed">
+        <item quantity="zero">لم يُغلق شيء خلال 24 ساعة.</item>
+        <item quantity="one">أُغلقت مرة واحدة خلال 24 ساعة، وعادت بعد %2$s.</item>
+        <item quantity="two">أُغلقت مرتين خلال 24 ساعة، وتعود عادةً بعد %2$s.</item>
+        <item quantity="few">أُغلقت %1$d مرات خلال 24 ساعة، وتعود عادةً بعد %2$s.</item>
+        <item quantity="many">أُغلقت %1$d مرة خلال 24 ساعة، وتعود عادةً بعد %2$s.</item>
+        <item quantity="other">أُغلقت %1$d مرة خلال 24 ساعة، وتعود عادةً بعد %2$s.</item>
+    </plurals>
+    <plurals name="hero_closed_only">
+        <item quantity="zero">لم يُغلق شيء خلال 24 ساعة.</item>
+        <item quantity="one">أُغلقت مرة واحدة خلال 24 ساعة.</item>
+        <item quantity="two">أُغلقت مرتين خلال 24 ساعة.</item>
+        <item quantity="few">أُغلقت %d مرات خلال 24 ساعة.</item>
+        <item quantity="many">أُغلقت %d مرة خلال 24 ساعة.</item>
+        <item quantity="other">أُغلقت %d مرة خلال 24 ساعة.</item>
+    </plurals>
+    <string name="hero_quiet">لم يُغلق أي تطبيق خلال آخر 24 ساعة.</string>
+    <string name="your_apps">تطبيقاتك</string>
+
+    <!-- Home: attention card -->
+    <string name="attention_partial_title">يستطيع Holdfast إعادة التطبيقات، لكن لا يستطيع منع إغلاقها</string>
+    <string name="attention_partial_text">هناك إذن ناقص. أعد التجهيز مرة أخرى.</string>
+    <string name="attention_listener_title">الوصول إلى الإشعارات متوقف</string>
+    <string name="attention_listener_text">به يقيس Holdfast تأخر الإشعارات، وبه يبقى هو نفسه يعمل.</string>
+    <string name="attention_fix">أصلحه</string>
+    <string name="attention_honor_title">ما زال لنظام MagicOS رأي</string>
+    <string name="attention_honor_text">أخرج Holdfast وتطبيقاتك من إدارته التلقائية. لا شيء أهم من ذلك على هواتف Honor.</string>
+    <string name="attention_show">أرني كيف</string>
+    <plurals name="attention_new_title">
+        <item quantity="zero">كل التطبيقات مجهّزة</item>
+        <item quantity="one">تطبيق واحد لم يكتمل تجهيزه</item>
+        <item quantity="two">تطبيقان لم يكتمل تجهيزهما</item>
+        <item quantity="few">%d تطبيقات لم يكتمل تجهيزها</item>
+        <item quantity="many">%d تطبيقًا لم يكتمل تجهيزها</item>
+        <item quantity="other">%d تطبيق لم يكتمل تجهيزها</item>
+    </plurals>
+    <string name="attention_new_text">ما زال توفير البطارية قادرًا على إبطاء التطبيقات التي أضفتها أخيرًا. أعد التجهيز مرة واحدة من أجلها.</string>
+    <string name="attention_finish">أكمل</string>
+    <string name="attention_blind_title">لا يستطيع Holdfast رؤية تطبيقاتك الآن</string>
+    <string name="attention_blind_text">لا يجيب الهاتف عن أسئلته. أعد تشغيل الهاتف، وإن بقي الأمر كذلك فأعد التجهيز.</string>
+    <string name="attention_slow_title">قد يبطئ الهاتف Holdfast نفسه</string>
+    <string name="attention_retired_title">هذا الإصدار من أندرويد لم يعد يسمح بحماية التطبيقات من الإغلاق</string>
+    <string name="attention_retired_text">ما زال Holdfast يعيدها فور إغلاقها.</string>
+
+    <!-- Home: the connection that carries push messages -->
+    <string name="line_down_title">خط رسائل Google منقطع</string>
+    <string name="line_down_text">معظم الإشعارات تنتظر حتى يعود. تحقق من الإنترنت أولًا.</string>
+    <string name="line_up">خط رسائل Google متصل منذ %s.</string>
+    <string name="line_up_only">خط رسائل Google متصل.</string>
+    <string name="line_record">خلال 24 ساعة: مرات الانقطاع %1$d، والرسائل المتأخرة %2$d.</string>
+    <string name="line_record_clean">لا انقطاع ولا رسائل متأخرة خلال 24 ساعة.</string>
+
+    <!-- Apps that are not in the list -->
+    <string name="others_title">بقية التطبيقات</string>
+    <string name="others_off">لا يعتني بها أحد</string>
+    <string name="others_fine">تصلها الرسائل</string>
+    <plurals name="others_woken">
+        <item quantity="zero">تصلها الرسائل</item>
+        <item quantity="one">تصلها الرسائل. أُسكت تطبيق واحد خلال 24 ساعة وأُيقظ.</item>
+        <item quantity="two">تصلها الرسائل. أُسكت تطبيقان خلال 24 ساعة وأُيقظا.</item>
+        <item quantity="few">تصلها الرسائل. أُسكتت %d تطبيقات خلال 24 ساعة وأُيقظت.</item>
+        <item quantity="many">تصلها الرسائل. أُسكت %d تطبيقًا خلال 24 ساعة وأُيقظت.</item>
+        <item quantity="other">تصلها الرسائل. أُسكت %d تطبيق خلال 24 ساعة وأُيقظت.</item>
+    </plurals>
+    <plurals name="others_silent">
+        <item quantity="zero">تصلها الرسائل</item>
+        <item quantity="one">تطبيق واحد ساكت حتى تفتحه</item>
+        <item quantity="two">تطبيقان ساكتان حتى تفتحهما</item>
+        <item quantity="few">%d تطبيقات ساكتة حتى تفتحها</item>
+        <item quantity="many">%d تطبيقًا ساكتة حتى تفتحها</item>
+        <item quantity="other">%d تطبيق ساكتة حتى تفتحها</item>
+    </plurals>
+    <string name="others_text">عندما يوقف الهاتف تطبيقًا إجباريًا فإنه يُسكته أيضًا: لا تصله أي رسالة حتى تفتحه بنفسك. يوقظ Holdfast كل تطبيق استخدمته خلال آخر 30 يومًا فور حدوث ذلك، دون أن يبقيه قيد التشغيل.</string>
+    <string name="others_switch">إيقاظ التطبيقات الساكتة</string>
+    <string name="others_by_hand">أنت وحدك من يوقظ هذه</string>
+    <string name="others_by_hand_text">لا سبيل إلى إيقاظها في الخفاء. افتحها مرة واحدة.</string>
+    <string name="others_lately">أُيقظت خلال آخر 24 ساعة</string>
+    <string name="others_none">لا شيء حتى الآن.</string>
+    <plurals name="others_times">
+        <item quantity="zero">%2$s: %3$s</item>
+        <item quantity="one">مرة واحدة، %2$s: %3$s</item>
+        <item quantity="two">مرتان، آخرهما %2$s: %3$s</item>
+        <item quantity="few">%1$d مرات، آخرها %2$s: %3$s</item>
+        <item quantity="many">%1$d مرة، آخرها %2$s: %3$s</item>
+        <item quantity="other">%1$d مرة، آخرها %2$s: %3$s</item>
+    </plurals>
+    <string name="open">افتح</string>
+
+    <!-- App states, one line each -->
+    <string name="state_held">محميّ</string>
+    <plurals name="state_held_closed">
+        <item quantity="zero">محميّ</item>
+        <item quantity="one">محميّ · أُغلق مرة خلال 24 ساعة وأُعيد</item>
+        <item quantity="two">محميّ · أُغلق مرتين خلال 24 ساعة وأُعيد</item>
+        <item quantity="few">محميّ · أُغلق %d مرات خلال 24 ساعة وأُعيد</item>
+        <item quantity="many">محميّ · أُغلق %d مرة خلال 24 ساعة وأُعيد</item>
+        <item quantity="other">محميّ · أُغلق %d مرة خلال 24 ساعة وأُعيد</item>
+    </plurals>
+    <string name="state_running">يعمل</string>
+    <plurals name="state_running_closed">
+        <item quantity="zero">يعمل</item>
+        <item quantity="one">يعمل · أُغلق مرة خلال 24 ساعة وأُعيد</item>
+        <item quantity="two">يعمل · أُغلق مرتين خلال 24 ساعة وأُعيد</item>
+        <item quantity="few">يعمل · أُغلق %d مرات خلال 24 ساعة وأُعيد</item>
+        <item quantity="many">يعمل · أُغلق %d مرة خلال 24 ساعة وأُعيد</item>
+        <item quantity="other">يعمل · أُغلق %d مرة خلال 24 ساعة وأُعيد</item>
+    </plurals>
+    <string name="state_loose">يعمل دون حماية من الإغلاق</string>
+    <string name="state_chosen">مُختار. بانتظار التجهيز.</string>
+    <string name="state_frozen">جمّده الهاتف</string>
+    <string name="state_waiting_until">مغلق. يعود بعد نحو %s.</string>
+    <string name="state_profile_off">بانتظار ملف العمل</string>
+    <string name="state_returning">جارٍ إعادته…</string>
+    <string name="state_no_route">مغلق. لا يفتحه غيرك.</string>
+    <string name="state_user_stopped">أوقفته أنت إجباريًا. افتحه لتعود حمايته.</string>
+    <string name="state_crashing">يتعطل باستمرار. ستُعاد المحاولة لاحقًا.</string>
+    <string name="state_missing">غير موجود على الهاتف</string>
+    <string name="line_description">مرات الإغلاق خلال آخر 24 ساعة: %1$d</string>
+    <string name="axis_day_ago">قبل 24 ساعة</string>
+    <string name="axis_now">الآن</string>
+
+    <!-- One app -->
+    <string name="fact_closed">إغلاق خلال 24 ساعة</string>
+    <string name="fact_back">حتى يعود</string>
+    <string name="fact_late">رسائل متأخرة</string>
+    <string name="fact_none">لا شيء</string>
+    <string name="fact_of">%1$d من %2$d</string>
+    <string name="grip_title">مستوى الحماية</string>
+    <string name="grip_firm">امنع إغلاقه</string>
+    <string name="grip_firm_text">لا يجمّده أندرويد ولا ينحّيه جانبًا، وإن أغلقه الهاتف عاد فورًا. الأفضل لتطبيقات المراسلة.</string>
+    <string name="grip_light">أعِده فقط</string>
+    <string name="grip_light_text">قد يغلقه الهاتف، فيفتحه Holdfast من جديد. أخف على البطارية.</string>
+    <string name="history">ما الذي حدث</string>
+    <string name="history_empty">لا شيء بعد. ستظهر هنا مرات الإغلاق والعودة.</string>
+    <string name="open_app">افتح التطبيق</string>
+    <string name="let_go">أوقف حماية هذا التطبيق</string>
+
+    <!-- Causes -->
+    <string name="cause_recents">أُغلق من شاشة التطبيقات الأخيرة</string>
+    <string name="cause_force_stop">إيقاف إجباري</string>
+    <string name="cause_vendor_memory">أغلقه منظّف الذاكرة في الهاتف</string>
+    <string name="cause_vendor_power">أغلقه مدير البطارية في الهاتف</string>
+    <string name="cause_vendor_clean">أغلقه تنظيف الهاتف بعد إطفاء الشاشة</string>
+    <string name="cause_low_memory">أُغلق لأن الذاكرة امتلأت</string>
+    <string name="cause_tidy_up">أُغلق ضمن تنظيف أندرويد المعتاد</string>
+    <string name="cause_restricted">أُغلق لأنه يعمل في الخلفية</string>
+    <string name="cause_crash">تعطّل التطبيق</string>
+    <string name="cause_not_responding">توقف عن الاستجابة</string>
+    <string name="cause_exited">أغلق نفسه</string>
+    <string name="cause_app_changed">تم تحديثه أو تغيّرت أذوناته</string>
+    <string name="cause_other">أغلقه النظام</string>
+    <string name="event_joined">%1$s، %2$s</string>
+    <string name="event_back_after">وعاد بعد %s</string>
+    <string name="event_brought_up">شغّله Holdfast</string>
+    <string name="event_left_user">تُرك مغلقًا لأنك أوقفته</string>
+    <string name="event_left_crash">تُرك مغلقًا لبعض الوقت لأنه يتعطل باستمرار</string>
+    <string name="event_frozen">جمّده الهاتف</string>
+
+    <!-- Choosing apps -->
+    <string name="search">بحث</string>
+    <string name="section_messengers">الرسائل والمكالمات</string>
+    <string name="section_other">تطبيقات أخرى</string>
+    <string name="nothing_found">لا يوجد تطبيق بهذا الاسم</string>
+    <string name="apps_hidden">يخفي الهاتف تطبيقاتك. اسمح لـ Holdfast برؤية قائمة التطبيقات.</string>
+    <string name="apps_hidden_button">اسمح</string>
+    <string name="done">تم</string>
+    <plurals name="chosen">
+        <item quantity="zero">لم تختر أي تطبيق</item>
+        <item quantity="one">اخترت تطبيقًا واحدًا</item>
+        <item quantity="two">اخترت تطبيقين</item>
+        <item quantity="few">اخترت %d تطبيقات</item>
+        <item quantity="many">اخترت %d تطبيقًا</item>
+        <item quantity="other">اخترت %d تطبيق</item>
+    </plurals>
+
+    <!-- Setup -->
+    <string name="setup">التجهيز</string>
+    <string name="setup_done_title">كل شيء جاهز</string>
+    <string name="setup_done_text">تبقى هذه الأذونات بعد إعادة التشغيل، وتنتهي عند حذف Holdfast.</string>
+    <string name="setup_intro">أنت وحدك من يمنح هذه الأذونات، وتبقى بعد إعادة التشغيل. التطبيقات التي تضيفها لاحقًا تحتاج إلى تجهيز قصير آخر.</string>
+    <string name="setup_phone_title">من هذا الهاتف</string>
+    <string name="setup_phone_text">تحتاج إلى شبكة Wi‑Fi، لا إلى كمبيوتر. يستغرق ذلك نحو دقيقة.</string>
+    <string name="setup_phone_1">اضغط «ابدأ». تُفتح خيارات المطوّر.</string>
+    <string name="setup_phone_2">شغّل «تصحيح الأخطاء اللاسلكي»، ثم اضغط على اسمه.</string>
+    <string name="setup_phone_3">اختر «إقران الجهاز باستخدام رمز الإقران». يعرض الهاتف ستة أرقام.</string>
+    <string name="setup_phone_4">اكتبها في إشعار Holdfast، واترك صفحة الأرقام مفتوحة أثناء ذلك.</string>
+    <string name="setup_phone_button">ابدأ</string>
+    <string name="setup_developer_hint">لا تجد خيارات المطوّر؟ افتح «حول الهاتف» واضغط على رقم الإصدار سبع مرات.</string>
+    <string name="setup_known_text">قد يكون الهاتف ما زال يعرف Holdfast. شغّل Wi‑Fi واضغط، وإن كان قد نسيه فستظهر الخطوات هنا.</string>
+    <string name="setup_waiting">بقي إعفاء هذه من توفير البطارية: %s.</string>
+    <string name="comma">"، "</string>
+    <string name="undo_title">التراجع عن كل شيء</string>
+    <string name="undo_text">قبل حذف Holdfast، صِل الهاتف بكمبيوتر وشغّل هذا الأمر عليه. إنه يعيد ما غيّره التجهيز. أعد تشغيل الهاتف بعده. وحتى ذلك الحين تبقى تطبيقاتك الأخرى معفاة من توفير البطارية.</string>
+    <string name="setup_computer_title">باستخدام كمبيوتر</string>
+    <string name="setup_computer_text">شغّل «تصحيح أخطاء USB» من خيارات المطوّر، ووصّل الهاتف، ووافق على الاتصال من شاشته، ثم شغّل:</string>
+    <string name="copy">نسخ</string>
+    <string name="copied">تم النسخ</string>
+    <string name="rights_title">ما يحق لـ Holdfast فعله</string>
+    <string name="right_pin">حماية التطبيقات كي لا يغلقها الهاتف أو يجمّدها</string>
+    <string name="right_look">معرفة التطبيقات العاملة وإيقاظها</string>
+    <string name="right_watch">ملاحظة إغلاق أي تطبيق فورًا</string>
+    <string name="right_listen">ملاحظة تأخر الإشعارات</string>
+    <string name="right_listen_note">ينظر إلى وقت الإشعار فقط، ولا يقرأ نصه أبدًا.</string>
+    <string name="right_battery">مواصلة العمل أثناء نوم الهاتف</string>
+    <string name="right_missing">ناقص</string>
+    <string name="right_given">مسموح</string>
+
+    <!-- The setup without a computer -->
+    <string name="channel_pairing">التجهيز</string>
+    <string name="cancel">إلغاء</string>
+    <string name="pairing_waiting_title">في انتظار رمز الإقران</string>
+    <string name="pairing_waiting_text">افتح «تصحيح الأخطاء اللاسلكي»، ثم «إقران الجهاز باستخدام رمز الإقران».</string>
+    <string name="pairing_silent">اسمح أولًا بإشعارات Holdfast، ففيها يُكتب الرمز.</string>
+    <string name="pairing_silent_button">اسمح بالإشعارات</string>
+    <string name="pairing_code_title">اكتب الأرقام الستة هنا</string>
+    <string name="pairing_code_text">اضغط «أدخل الرمز» واكتب ما يعرضه الهاتف. اترك تلك الصفحة مفتوحة.</string>
+    <string name="pairing_enter">أدخل الرمز</string>
+    <string name="pairing_code_hint">ستة أرقام</string>
+    <string name="pairing_working_title">جارٍ التجهيز…</string>
+    <string name="pairing_working_text">يستغرق ذلك بضع ثوانٍ.</string>
+    <string name="pairing_done_text">أصبح Holdfast جاهزًا، وأُوقف تصحيح الأخطاء اللاسلكي من جديد.</string>
+    <string name="pairing_failed_title">لم ينجح ذلك</string>
+    <string name="pairing_wrong_code">الرمز غير مطابق أو انتهت صلاحيته. افتح صفحة الإقران من جديد لرمز جديد.</string>
+    <string name="pairing_no_connection">تم الإقران، لكن الهاتف لم يستجب. أوقف «تصحيح الأخطاء اللاسلكي» وشغّله، ثم أقرن من جديد برمز جديد.</string>
+    <string name="pairing_refused">رفض الهاتف إحدى الخطوات. تُظهر قائمة «ما يحق لـ Holdfast فعله» ما ينقص. أعد تشغيل الهاتف وحاول مرة أخرى.</string>
+
+    <!-- Honor phones -->
+    <string name="honor_title">على هاتف Honor</string>
+    <string name="honor_note">إعدادان لا يغيّرهما غيرك</string>
+    <string name="honor_intro">يغلق نظام MagicOS التطبيقات ويقطع اتصالها من تلقاء نفسه. إعدادان يمنعان معظم ذلك، ولا يغيّرهما غيرك.</string>
+    <string name="honor_launch_title">تشغيل التطبيقات</string>
+    <string name="honor_launch_text">ابحث عن كل تطبيق من هذه في القائمة، وأوقف إدارته التلقائية، واترك الخيارات الثلاثة كلها مفعّلة:</string>
+    <string name="honor_launch_button">افتح تشغيل التطبيقات</string>
+    <string name="honor_sleep_title">البقاء متصلًا أثناء السكون</string>
+    <string name="honor_sleep_text">من دونه يقطع الهاتف الشبكة بعد نحو نصف ساعة من إطفاء الشاشة. تجده ضمن المزيد من إعدادات البطارية.</string>
+    <string name="honor_sleep_button">افتح إعدادات البطارية</string>
+    <string name="honor_done">أنجزت الاثنين</string>
+
+    <!-- Settings -->
+    <string name="doze_title">البريد فورًا أيضًا</string>
+    <string name="doze_text">يؤخر أندرويد الرسائل الأقل إلحاحًا، وأغلبها بريد، ما دام الهاتف ساكنًا. بتفعيل هذا الخيار تصل فورًا، مع استهلاك أكبر للبطارية.</string>
+    <string name="anchor_title">حماية أقوى</string>
+    <string name="anchor_text">للهواتف التي ما زالت تغلق التطبيقات المحمية. يستفيد من مرتبة يمنحها أندرويد لخدمات إمكانية الوصول. لا يرى Holdfast شيئًا من شاشتك. قد ترفض بعض تطبيقات البنوك العمل أثناء تفعيله.</string>
+    <string name="icon_title">أيقونة شريط الحالة</string>
+    <string name="icon_text">يعرض أندرويد أيقونة أثناء عمل Holdfast. يمكنك إخفاؤها، وسيواصل العمل.</string>
+    <string name="support_title">ادعم Holdfast</string>
+    <string name="support_text">Holdfast مجاني وبلا إعلانات.</string>
+    <string name="source_title">الشيفرة المصدرية</string>
+    <string name="version">الإصدار %s</string>
+
+    <!-- Durations -->
+    <string name="time_ms">%s\u00A0ث</string>
+    <string name="time_s">%d\u00A0ث</string>
+    <string name="time_min">%d\u00A0د</string>
+    <string name="time_h">%d\u00A0س</string>
+</resources>

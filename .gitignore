@@ -1,0 +1,22 @@
+# build output
+__pycache__/
+.gradle/
+build/
+local.properties
+*.apk
+*.aab
+
+# keys never leave this PC
+signing/
+*.jks
+*.keystore
+
+# notes, ROM files and phone dumps: private, and partly other people's code
+research/
+proto/
+phone/
+release/
+
+.idea/
+*.iml
+.kotlin/

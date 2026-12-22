@@ -1,0 +1,260 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">Holdfast</string>
+
+    <!-- System surfaces -->
+    <string name="channel_guard">Guard</string>
+    <string name="listener_label">Holdfast (notices late notifications)</string>
+    <string name="anchor_label">Holdfast (firmer hold)</string>
+    <string name="anchor_description">Gives Holdfast a higher rank, so that the phone does not close it. It does not see your screen and does nothing else.</string>
+    <plurals name="note_holding">
+        <item quantity="one">Holding %d app</item>
+        <item quantity="other">Holding %d apps</item>
+    </plurals>
+
+    <string name="channel_stuck">Apps only you can open</string>
+    <plurals name="stuck_title">
+        <item quantity="one">%2$s is closed</item>
+        <item quantity="other">%1$d apps are closed</item>
+    </plurals>
+    <string name="stuck_text">The phone did not let Holdfast open it again. Tap to open it.</string>
+
+    <!-- Common -->
+    <string name="back">Back</string>
+    <string name="settings">Settings</string>
+    <string name="add_apps">Add apps</string>
+    <string name="choose_apps">Choose apps</string>
+
+    <!-- Home: the big card -->
+    <string name="hero_looking">Looking at your apps…</string>
+    <string name="hero_setup_title">One step to go</string>
+    <string name="hero_setup_text">Android lets only you, the owner, allow an app to hold other apps. It takes about a minute, and it stays after a restart.</string>
+    <string name="hero_setup_button">Set it up</string>
+    <string name="hero_empty_title">Which apps must never close?</string>
+    <string name="hero_empty_text">Pick your messengers first. Every app you hold uses a little battery, so leave out the ones that can wait.</string>
+    <plurals name="hero_all_running">
+        <item quantity="one">Your app is running</item>
+        <item quantity="other">All %d apps are running</item>
+    </plurals>
+    <string name="hero_some_running">%1$d of %2$d apps are running</string>
+    <plurals name="hero_closed">
+        <item quantity="one">Closed once in 24 hours, back in %2$s.</item>
+        <item quantity="other">Closed %1$d times in 24 hours, typically back in %2$s.</item>
+    </plurals>
+    <plurals name="hero_closed_only">
+        <item quantity="one">Closed once in 24 hours.</item>
+        <item quantity="other">Closed %d times in 24 hours.</item>
+    </plurals>
+    <string name="hero_quiet">Nothing was closed in the last 24 hours.</string>
+    <string name="your_apps">Your apps</string>
+
+    <!-- Home: attention card -->
+    <string name="attention_partial_title">Holdfast can bring apps back, but not hold them</string>
+    <string name="attention_partial_text">A permission is missing. Run the setup again.</string>
+    <string name="attention_listener_title">Notification access is off</string>
+    <string name="attention_listener_text">It lets Holdfast measure delays, and it is what keeps Holdfast itself running.</string>
+    <string name="attention_fix">Fix it</string>
+    <string name="attention_honor_title">MagicOS still has a say</string>
+    <string name="attention_honor_text">Take Holdfast and your apps out of its automatic management. On an Honor phone nothing matters more.</string>
+    <string name="attention_show">Show me how</string>
+    <plurals name="attention_new_title">
+        <item quantity="one">One app is not fully set up</item>
+        <item quantity="other">%d apps are not fully set up</item>
+    </plurals>
+    <string name="attention_new_text">Battery saving can still slow down the apps you added last. Run the setup once more for them.</string>
+    <string name="attention_finish">Finish</string>
+    <string name="attention_blind_title">Holdfast cannot see your apps right now</string>
+    <string name="attention_blind_text">The phone does not answer its questions. Restart the phone. If this stays, run the setup again.</string>
+    <string name="attention_slow_title">Holdfast itself can be slowed down</string>
+    <string name="attention_retired_title">This Android version no longer lets apps be held</string>
+    <string name="attention_retired_text">Holdfast still brings them back at once when they are closed.</string>
+
+    <!-- Home: the connection that carries push messages -->
+    <string name="line_down_title">Google\'s message line is down</string>
+    <string name="line_down_text">Most notifications wait until it is back. Check the internet connection first.</string>
+    <string name="line_up">Google\'s message line has been up for %s.</string>
+    <string name="line_up_only">Google\'s message line is up.</string>
+    <string name="line_record">Drops in 24 hours: %1$d. Late messages: %2$d.</string>
+    <string name="line_record_clean">No drops and no late messages in 24 hours.</string>
+
+    <!-- Apps that are not in the list -->
+    <string name="others_title">Every other app</string>
+    <string name="others_off">Not looked after</string>
+    <string name="others_fine">Reachable for messages</string>
+    <plurals name="others_woken">
+        <item quantity="one">Reachable. One was silenced and woken in 24 hours.</item>
+        <item quantity="other">Reachable. %d were silenced and woken in 24 hours.</item>
+    </plurals>
+    <plurals name="others_silent">
+        <item quantity="one">One is silenced until you open it</item>
+        <item quantity="other">%d are silenced until you open them</item>
+    </plurals>
+    <string name="others_text">When a phone force-stops an app, it silences it too: no message arrives until you open the app yourself. Holdfast wakes every app you used in the last 30 days as soon as that happens. It does not keep them running.</string>
+    <string name="others_switch">Wake silenced apps</string>
+    <string name="others_by_hand">Only you can wake these</string>
+    <string name="others_by_hand_text">They offer no quiet way in. Open them once.</string>
+    <string name="others_lately">Woken in the last 24 hours</string>
+    <string name="others_none">None so far.</string>
+    <!-- 2 times, last at 12:37: Closed by the phone's memory cleaner -->
+    <plurals name="others_times">
+        <item quantity="one">Once, at %2$s: %3$s</item>
+        <item quantity="other">%1$d times, last at %2$s: %3$s</item>
+    </plurals>
+    <string name="open">Open</string>
+
+    <!-- App states, one line each -->
+    <string name="state_held">Held</string>
+    <plurals name="state_held_closed">
+        <item quantity="one">Held · closed once in 24 h, brought back</item>
+        <item quantity="other">Held · closed %d times in 24 h, brought back</item>
+    </plurals>
+    <string name="state_running">Running</string>
+    <plurals name="state_running_closed">
+        <item quantity="one">Running · closed once in 24 h, brought back</item>
+        <item quantity="other">Running · closed %d times in 24 h, brought back</item>
+    </plurals>
+    <string name="state_loose">Running, not held</string>
+    <string name="state_chosen">Chosen. Waiting for the setup.</string>
+    <string name="state_frozen">Frozen by the phone</string>
+    <string name="state_waiting_until">Closed. Back in about %s.</string>
+    <string name="state_profile_off">Waiting for the work profile</string>
+    <string name="state_returning">Bringing it back…</string>
+    <string name="state_no_route">Closed. Only you can open it.</string>
+    <string name="state_user_stopped">You force-stopped it. Open it to hold it again.</string>
+    <string name="state_crashing">It keeps crashing. Trying again later.</string>
+    <string name="state_missing">Not installed</string>
+    <string name="line_description">Times closed in the last 24 hours: %1$d</string>
+    <string name="axis_day_ago">24 h ago</string>
+    <string name="axis_now">now</string>
+
+    <!-- One app -->
+    <string name="fact_closed">closed in 24 h</string>
+    <string name="fact_back">until it is back</string>
+    <string name="fact_late">late messages</string>
+    <string name="fact_none">none</string>
+    <string name="fact_of">%1$d of %2$d</string>
+    <string name="grip_title">How firmly</string>
+    <string name="grip_firm">Hold it</string>
+    <string name="grip_firm_text">Android will not freeze it or put it aside. If the phone closes it anyway, it comes straight back. Best for messengers.</string>
+    <string name="grip_light">Bring it back</string>
+    <string name="grip_light_text">The phone may close it, and Holdfast opens it again. Easier on the battery.</string>
+    <string name="history">What happened</string>
+    <string name="history_empty">Nothing yet. Closings and returns will be listed here.</string>
+    <string name="open_app">Open the app</string>
+    <string name="let_go">Stop holding this app</string>
+
+    <!-- Causes -->
+    <string name="cause_recents">Closed from the recent-apps screen</string>
+    <string name="cause_force_stop">Force-stopped</string>
+    <string name="cause_vendor_memory">Closed by the phone\'s memory cleaner</string>
+    <string name="cause_vendor_power">Closed by the phone\'s battery manager</string>
+    <string name="cause_vendor_clean">Closed by the phone\'s clean-up after the screen went off</string>
+    <string name="cause_low_memory">Closed because memory ran out</string>
+    <string name="cause_tidy_up">Closed by Android\'s clean-up</string>
+    <string name="cause_restricted">Closed for running in the background</string>
+    <string name="cause_crash">It crashed</string>
+    <string name="cause_not_responding">It stopped responding</string>
+    <string name="cause_exited">It closed itself</string>
+    <string name="cause_app_changed">It was updated or its permissions changed</string>
+    <string name="cause_other">Closed by the system</string>
+    <string name="event_joined">%1$s, %2$s</string>
+    <string name="event_back_after">back after %s</string>
+    <string name="event_brought_up">Started by Holdfast</string>
+    <string name="event_left_user">Left alone, because you stopped it</string>
+    <string name="event_left_crash">Left alone for a while, because it keeps crashing</string>
+    <string name="event_frozen">Frozen by the phone</string>
+
+    <!-- Choosing apps -->
+    <string name="search">Search</string>
+    <string name="section_messengers">Messages and calls</string>
+    <string name="section_other">Other apps</string>
+    <string name="nothing_found">No app with that name</string>
+    <string name="apps_hidden">The phone is hiding your apps. Allow Holdfast to see the list of installed apps.</string>
+    <string name="apps_hidden_button">Allow</string>
+    <string name="done">Done</string>
+    <plurals name="chosen">
+        <item quantity="one">%d app chosen</item>
+        <item quantity="other">%d apps chosen</item>
+    </plurals>
+
+    <!-- Setup -->
+    <string name="setup">Setup</string>
+    <string name="setup_done_title">Everything is in place</string>
+    <string name="setup_done_text">These rights stay after a restart, and end when you uninstall Holdfast.</string>
+    <string name="setup_intro">Only you can hand out these rights. They stay after a restart. Apps you add later need one more short run.</string>
+    <string name="setup_phone_title">On this phone</string>
+    <string name="setup_phone_text">Needs Wi‑Fi, but no computer. It takes about a minute.</string>
+    <string name="setup_phone_1">Tap Start. The developer options open.</string>
+    <string name="setup_phone_2">Turn on Wireless debugging, then tap its name.</string>
+    <string name="setup_phone_3">Choose “Pair device with pairing code”. The phone shows six digits.</string>
+    <string name="setup_phone_4">Type them into the notification from Holdfast, and leave the page with the digits open while you do.</string>
+    <string name="setup_phone_button">Start</string>
+    <string name="setup_developer_hint">No developer options? Open “About phone” and tap the build number seven times.</string>
+    <string name="setup_known_text">This phone may still know Holdfast. Turn Wi‑Fi on and tap. If it has forgotten, the steps appear here.</string>
+    <string name="setup_waiting">Still to be exempted from battery saving: %s.</string>
+    <string name="comma">", "</string>
+    <string name="undo_title">Taking it back</string>
+    <string name="undo_text">Before you uninstall Holdfast, connect the phone to a computer and run this command there. It takes back what the setup changed. Restart the phone afterwards. Until then your other apps stay exempt from battery saving.</string>
+    <string name="setup_computer_title">With a computer</string>
+    <string name="setup_computer_text">Turn on USB debugging in the developer options, plug the phone in, allow the connection on its screen, and run:</string>
+    <string name="copy">Copy</string>
+    <string name="copied">Copied</string>
+    <string name="rights_title">What Holdfast may do</string>
+    <string name="right_pin">Hold apps so the phone does not close or freeze them</string>
+    <string name="right_look">See which apps are running, and wake them</string>
+    <string name="right_watch">Notice at once when one closes</string>
+    <string name="right_listen">Notice how late notifications are</string>
+    <string name="right_listen_note">It looks at the time of a notification, never at its text.</string>
+    <string name="right_battery">Keep running while the phone sleeps</string>
+    <string name="right_missing">missing</string>
+    <string name="right_given">allowed</string>
+
+    <!-- The setup without a computer -->
+    <string name="channel_pairing">Setup</string>
+    <string name="cancel">Cancel</string>
+    <string name="pairing_waiting_title">Waiting for the pairing code</string>
+    <string name="pairing_waiting_text">Open Wireless debugging, then “Pair device with pairing code”.</string>
+    <string name="pairing_silent">First allow notifications for Holdfast: the code is typed into one.</string>
+    <string name="pairing_silent_button">Allow notifications</string>
+    <string name="pairing_code_title">Type the six digits here</string>
+    <string name="pairing_code_text">Tap “Enter code” and type what the phone shows. Leave that page open.</string>
+    <string name="pairing_enter">Enter code</string>
+    <string name="pairing_code_hint">Six digits</string>
+    <string name="pairing_working_title">Setting up…</string>
+    <string name="pairing_working_text">This takes a few seconds.</string>
+    <string name="pairing_done_text">Holdfast is ready. Wireless debugging is switched off again.</string>
+    <string name="pairing_failed_title">That did not work</string>
+    <string name="pairing_wrong_code">The code did not match or was too old. Open the pairing page again for a new one.</string>
+    <string name="pairing_no_connection">Paired, but the phone did not answer. Turn Wireless debugging off and on, then pair once more with a new code.</string>
+    <string name="pairing_refused">The phone refused one step. The list under “What Holdfast may do” shows what is missing. Restart the phone and try once more.</string>
+
+    <!-- Honor phones -->
+    <string name="honor_title">On your Honor phone</string>
+    <string name="honor_note">Two settings only you can change</string>
+    <string name="honor_intro">MagicOS closes apps and cuts their connection on its own. Two settings prevent most of that, and only you can change them.</string>
+    <string name="honor_launch_title">App launch</string>
+    <string name="honor_launch_text">Find each of these in the list, switch its automatic management off, and leave all three options on:</string>
+    <string name="honor_launch_button">Open App launch</string>
+    <string name="honor_sleep_title">Stay connected while asleep</string>
+    <string name="honor_sleep_text">Without it, the phone cuts the network about half an hour after the screen goes off. You find it under More battery settings.</string>
+    <string name="honor_sleep_button">Open battery settings</string>
+    <string name="honor_done">I have done both</string>
+
+    <!-- Settings -->
+    <string name="doze_title">Mail at once, too</string>
+    <string name="doze_text">Android holds back less urgent messages, mostly mail, while the phone lies still. With this on they arrive at once. It uses more battery.</string>
+    <string name="anchor_title">Firmer hold</string>
+    <string name="anchor_text">For phones that still close apps you hold. Uses a rank Android gives to accessibility services. Holdfast sees nothing of your screen. Some bank apps refuse to start while it is on.</string>
+    <string name="icon_title">Status icon</string>
+    <string name="icon_text">Android shows an icon while Holdfast works. You can switch it off; Holdfast keeps running.</string>
+    <string name="support_title">Support Holdfast</string>
+    <string name="support_text">Holdfast is free and has no ads.</string>
+    <string name="source_title">Source code</string>
+    <string name="version">Version %s</string>
+
+    <!-- Durations -->
+    <string name="time_ms">%s\u00A0s</string>
+    <string name="time_s">%d\u00A0s</string>
+    <string name="time_min">%d\u00A0min</string>
+    <string name="time_h">%d\u00A0h</string>
+</resources>

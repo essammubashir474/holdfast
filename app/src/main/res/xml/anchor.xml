@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- No events, no window content, no gestures: this service sees nothing and does nothing. -->
+<accessibility-service xmlns:android="http://schemas.android.com/apk/res/android"
+    android:accessibilityFeedbackType="feedbackGeneric"
+    android:canRetrieveWindowContent="false"
+    android:description="@string/anchor_description"
+    android:isAccessibilityTool="false"
+    android:notificationTimeout="60000"
+    android:packageNames="com.essam.holdfast" />
