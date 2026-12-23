@@ -4,14 +4,11 @@
 
 Run test_guard.py first. Creates a work profile on the emulator and removes it again.
 """
-import glob
-import os
 import re
-import subprocess
 import sys
-import tempfile
 import time
 
+from helper import HELPER, HOLLOW, build_hollow, install, tell
 from rig import PKG, Report, adb, hook, sh, state, wait_for
 
 APP = "com.google.android.deskclock"
@@ -32,6 +29,9 @@ def adj(p):
 
 
 def profile(r):
+    # Left behind by a run that was cut off.
+    for old in re.findall(r"UserInfo\{(\d+):Work:", sh("pm list users")):
+        sh(f"pm remove-user {old}")
     out = sh("pm create-user --profileOf 0 --managed Work")
     m = re.search(r"id (\d+)", out)
     if not r.check("a work profile exists", bool(m), out):
@@ -53,42 +53,33 @@ def profile(r):
         ok, took = wait_for(lambda: pid_of(user) not in (None, old), 45, step=1)
         r.check("force-stopped, it comes back", bool(ok), f"after {took:.0f} s, looked at every 20 s")
         r.check("the personal copy was not touched", pid_of(0) == mine)
-        time.sleep(3)
-        s = state()["apps"].get(key, {})
-        r.check("the guard knows why it had ended", s.get("last") == "FORCE_STOP", str(s))
+        # Some apps are started again by somebody else before the guard has made its round.
+        ok, took = wait_for(lambda: state()["apps"].get(key, {}).get("last") == "FORCE_STOP", 25, step=1)
+        r.check("the guard knows why it had ended", bool(ok), f"after {took:.0f} s more, {state()['apps'].get(key, {})}")
+        a_break(r, user, key)
     finally:
         hook("drop", key=key)
         sh(f"pm remove-user {user}")
 
 
-HOLLOW = "com.essam.holdfast.hollow"
-
-
-def build_hollow(folder):
-    """An app that consists of one empty screen: no provider, no receiver, no service, no code."""
-    sdk = os.path.join(os.environ["LOCALAPPDATA"], "Android", "Sdk")
-    tools = sorted(glob.glob(os.path.join(sdk, "build-tools", "*")))[-1]
-    jar = sorted(glob.glob(os.path.join(sdk, "platforms", "android-3*", "android.jar")))[-1]
-    manifest, raw, apk = (os.path.join(folder, n) for n in ("AndroidManifest.xml", "raw.apk", "hollow.apk"))
-    with open(manifest, "w") as f:
-        f.write(f'''<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="{HOLLOW}">
-            <uses-sdk android:minSdkVersion="30" android:targetSdkVersion="35"/>
-            <application android:label="Hollow" android:hasCode="false">
-              <activity android:name="android.app.Activity" android:exported="true"><intent-filter>
-                <action android:name="android.intent.action.MAIN"/>
-                <category android:name="android.intent.category.LAUNCHER"/></intent-filter></activity>
-            </application></manifest>''')
-    key = os.path.join(os.path.expanduser("~"), ".android", "debug.keystore")
-    subprocess.run([os.path.join(tools, "aapt2.exe"), "link", "-o", raw, "--manifest", manifest, "-I", jar], check=True)
-    subprocess.run([os.path.join(tools, "zipalign.exe"), "-f", "4", raw, apk], check=True)
-    subprocess.run([os.path.join(tools, "apksigner.bat"), "sign", "--ks", key, "--ks-pass", "pass:android", apk], check=True)
-    return apk
+def a_break(r, user, key):
+    """The owner switches the work profile off for the evening, and on again in the morning."""
+    install()
+    out = tell("rest", user=int(user), on=1)
+    r.check("the work profile is switched off", 'data="true"' in out, out[-60:])
+    ok, took = wait_for(lambda: state()["apps"].get(key, {}).get("left") == "PROFILE_OFF", 60, step=2)
+    # Told that the work profile closes, the app may be busy for a moment. Then it is on its own.
+    loose, more = wait_for(lambda: adj(pid_of(user) or 0) > 250, 20, step=1)
+    r.check("Holdfast respects that", bool(ok and loose), f"after {took:.0f} s, let go after {more:.0f} s more")
+    tell("rest", user=int(user), on=0)
+    ok, took = wait_for(lambda: pid_of(user) and adj(pid_of(user)) <= 250, 60, step=2)
+    r.check("switched on again, the app is back and held", bool(ok), f"after {took:.0f} s")
+    adb("uninstall", HELPER)
 
 
 def unreachable(r):
     found = HOLLOW
-    with tempfile.TemporaryDirectory() as folder:
-        out = adb("install", "-r", build_hollow(folder), timeout=120)
+    out = install(build_hollow)
     r.check("an app without any way in is installed", "Success" in out, out.strip()[-60:])
     hook("keep", key=found, grip=0)
     time.sleep(1)

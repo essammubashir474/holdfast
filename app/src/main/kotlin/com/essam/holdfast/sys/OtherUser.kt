@@ -17,9 +17,14 @@ object OtherUser {
 
     fun handle(userId: Int): UserHandle = UserHandle.getUserHandleForUid(userId * Uids.PER_USER)
 
-    /** False while a work profile is switched off, or not yet unlocked after a restart. */
-    fun isUp(context: Context, userId: Int): Boolean = userId == MINE ||
-        runCatching { context.getSystemService(UserManager::class.java).isUserUnlocked(handle(userId)) }.getOrDefault(true)
+    /**
+     * False while a work profile is switched off, or not yet unlocked after a restart. The first
+     * release of Android 14 lets a profile go on running when it is switched off, so ask for both.
+     */
+    fun isUp(context: Context, userId: Int): Boolean = userId == MINE || runCatching {
+        val users = context.getSystemService(UserManager::class.java)
+        users.isUserUnlocked(handle(userId)) && !users.isQuietModeEnabled(handle(userId))
+    }.getOrDefault(true)
 
     fun bindService(context: Context, intent: Intent, connection: ServiceConnection, flags: Int, userId: Int): Boolean =
         if (userId == MINE) {

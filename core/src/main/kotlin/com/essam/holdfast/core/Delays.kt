@@ -9,6 +9,9 @@ object Delays {
     /** Older than this, the time on a notification is no longer "when the message was sent". */
     private const val PLAUSIBLE_MS = 12 * 60 * 60_000L
 
+    /** Closer to the moment of posting than any message from afar can be: the app stamped it itself. */
+    private const val STAMPED_HERE_MS = 100L
+
     /** Phone and server clocks differ a little; a message cannot arrive before it was sent. */
     private const val CLOCK_SLACK_MS = 2_000L
 
@@ -22,7 +25,7 @@ object Delays {
             delay < -CLOCK_SLACK_MS -> null
             delay > PLAUSIBLE_MS -> null
             // Apps that do not set a time get the moment of posting: that is not a measurement.
-            delay in -1L..1L -> null
+            delay in -STAMPED_HERE_MS..STAMPED_HERE_MS -> null
             else -> maxOf(0L, delay)
         }
     }

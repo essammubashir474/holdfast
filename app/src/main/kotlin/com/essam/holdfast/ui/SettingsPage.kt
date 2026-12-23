@@ -61,9 +61,11 @@ fun SettingsPage(rights: Rights, guard: GuardState?, link: GuardLink, maker: Mak
                 }
                 if (rights.canWriteSettings) {
                     Divider()
+                    val possible = guard?.canNoDoze != false
                     SwitchRow(
-                        stringResource(R.string.doze_title), stringResource(R.string.doze_text),
-                        guard?.noDoze == true, link::setNoDoze,
+                        stringResource(R.string.doze_title),
+                        stringResource(if (possible) R.string.doze_text else R.string.doze_impossible),
+                        guard?.noDoze == true, link::setNoDoze, enabled = possible,
                     )
                     Divider()
                     SwitchRow(

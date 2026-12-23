@@ -234,6 +234,7 @@
     <string name="setup_phone_3">اختر «إقران الجهاز باستخدام رمز الإقران». يعرض الهاتف ستة أرقام.</string>
     <string name="setup_phone_4">اكتبها في إشعار Holdfast، واترك صفحة الأرقام مفتوحة أثناء ذلك.</string>
     <string name="setup_phone_button">ابدأ</string>
+    <string name="setup_hidden_hint">اضغط على رقم الإصدار سبع مرات، ثم عُد واضغط «ابدأ» مرة أخرى.</string>
     <string name="setup_developer_hint">لا تجد خيارات المطوّر؟ افتح «حول الهاتف» واضغط على رقم الإصدار سبع مرات.</string>
     <string name="setup_known_text">قد يكون الهاتف ما زال يعرف Holdfast. شغّل Wi‑Fi واضغط، واسمح بذلك إن سألك الهاتف عن الشبكة. وإن كان قد نسي Holdfast فستظهر الخطوات هنا.</string>
     <string name="setup_waiting">بقي إعفاء هذه من توفير البطارية: %s.</string>
@@ -287,6 +288,7 @@
 
     <!-- Settings -->
     <string name="doze_title">البريد فورًا أيضًا</string>
+    <string name="doze_impossible">إصدار أندرويد على هذا الهاتف لا يتيح ذلك.</string>
     <string name="doze_text">يؤخر أندرويد الرسائل الأقل إلحاحًا، وأغلبها بريد، ما دام الهاتف ساكنًا. بتفعيل هذا الخيار تصل فورًا، مع استهلاك أكبر للبطارية.</string>
     <string name="anchor_title">حماية أقوى</string>
     <string name="anchor_text">للهواتف التي ما زالت تغلق التطبيقات المحمية. يستفيد من مرتبة يمنحها أندرويد لخدمات إمكانية الوصول. لا يرى Holdfast شيئًا من شاشتك. قد ترفض بعض تطبيقات البنوك العمل أثناء تفعيله.</string>

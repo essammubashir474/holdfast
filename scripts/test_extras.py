@@ -28,14 +28,14 @@ def silence(p):
     """The way a cleaner leaves an app: first its process ends, then it is marked as stopped."""
     open_and_leave(p)
     wait_for(lambda: not (sh(f"am kill {p}") or pid(p)), 15, step=0.5)
-    sh(f"am force-stop {p}")
+    # Asked in the same breath: Holdfast may be faster than the next question.
+    return " stopped=true" in sh(f"am force-stop {p}; dumpsys package {p} | grep -m1 ' stopped='")
 
 
 def silenced(r):
     hook("drop", key=OTHER)
     hook("reach", on=1)
-    silence(OTHER)
-    r.check("the app is silenced", is_stopped(OTHER))
+    r.check("the app is silenced", silence(OTHER))
     ok, took = wait_for(lambda: not is_stopped(OTHER), 20)
     r.check("Holdfast makes it reachable again", bool(ok), f"after {took:.1f} s")
     time.sleep(2)
@@ -92,7 +92,8 @@ def setup(r):
     r.check("the setup runs from where Holdfast puts it", "Done." in out, out.splitlines()[-2] if out else "")
     listed = idle_list()
     r.check("the kept apps are exempt from battery saving", all(f"user,{p}," in listed for p in KEPT + [PKG]))
-    r.check("a ban on background work is lifted", "RUN_ANY_IN_BACKGROUND: allow" in sh(f"cmd appops get {KEPT[1]}"))
+    # Back at its usual value, it is not in the list any more on some versions.
+    r.check("a ban on background work is lifted", "RUN_ANY_IN_BACKGROUND: ignore" not in sh(f"cmd appops get {KEPT[1]}"))
     time.sleep(3)
     s = state()
     r.check("and Holdfast knows", all(s["apps"].get(p, {}).get("exempt") == "true" for p in KEPT), s["raw"][:60])
@@ -117,10 +118,19 @@ def doze(r):
         m = re.search(r"light_after_inactive_to=(\S+)", sh("dumpsys deviceidle | grep -m1 light_after_inactive_to"))
         return m and m.group(1)
 
+    # A run that was cut off may have left it on.
+    hook("nodoze", on=0)
+    time.sleep(1)
     normal = after()
     hook("nodoze", on=1)
-    time.sleep(2)
+    time.sleep(3)
     on = after()
+    if state()["candoze"] == "false":
+        # Android 12 to 14 do not look at the setting, until the second update of 14.
+        r.check("this version cannot be told, and Holdfast says so", on == normal and state()["nodoze"] == "false", f"{normal} -> {on}")
+        value = sh("settings get global device_idle_constants")
+        r.check("nothing is left behind", value in ("null", ""), value)
+        return
     r.check("the phone never dozes off", on != normal and "30d" in (on or ""), f"{normal} -> {on}")
     r.check("and Holdfast knows", state()["nodoze"] == "true")
     hook("nodoze", on=0)

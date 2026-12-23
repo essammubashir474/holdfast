@@ -9,7 +9,7 @@ import subprocess
 import sys
 import time
 
-from rig import ADB, PKG, SERIAL, sh
+from rig import ADB, PKG, SERIAL, SLOW, sh
 
 
 def shot(folder, name):
@@ -33,7 +33,7 @@ def nodes():
 
 def tap(*texts, wait=12):
     """Taps the first of these texts, waiting for it to appear."""
-    end = time.monotonic() + wait
+    end = time.monotonic() + wait * SLOW
     while True:
         for t, d, b in nodes():
             if t in texts or d in texts:

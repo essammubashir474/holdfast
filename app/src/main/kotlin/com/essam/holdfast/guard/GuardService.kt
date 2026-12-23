@@ -51,6 +51,11 @@ class GuardService : Service() {
     private val listeners = RemoteCallbackList<IGuardListener>()
     private var shownCount = -1
 
+    private var inFront = false
+
+    /** The owner has swiped our notification away. We need none to go on, so it stays away. */
+    private var swiped = false
+
     private val packages = object : BroadcastReceiver() {
         override fun onReceive(context: Context, intent: Intent) {
             val pkg = intent.data?.schemeSpecificPart ?: return
@@ -112,6 +117,8 @@ class GuardService : Service() {
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
+        // Said to the guard before this one, it does not count: this one has yet to come forward.
+        if (intent?.action == ACTION_SWIPED && inFront) swiped = true
         // Android expects this promptly after every start, whatever comes next.
         goForeground(maxOf(0, shownCount))
         if (!hasWork(this)) {
@@ -210,6 +217,8 @@ class GuardService : Service() {
     private fun rest() {
         stopForeground(STOP_FOREGROUND_REMOVE)
         shownCount = -1
+        inFront = false
+        swiped = false
         stopSelf()
     }
 
@@ -286,6 +295,7 @@ class GuardService : Service() {
 
     private fun goForeground(count: Int) {
         shownCount = count
+        if (swiped) return
         val manager = getSystemService(NotificationManager::class.java)
         if (manager.getNotificationChannel(CHANNEL) == null) {
             manager.createNotificationChannel(
@@ -301,6 +311,11 @@ class GuardService : Service() {
             .setSmallIcon(R.drawable.ic_note)
             .setContentTitle(resources.getQuantityString(R.plurals.note_holding, count, count))
             .setContentIntent(open)
+            .setDeleteIntent(
+                PendingIntent.getService(
+                    this, 5, Intent(this, GuardService::class.java).setAction(ACTION_SWIPED), PendingIntent.FLAG_IMMUTABLE,
+                ),
+            )
             .setOngoing(true)
             .setShowWhen(false)
             .build()
@@ -310,6 +325,7 @@ class GuardService : Service() {
             } else {
                 startForeground(NOTE_ID, note)
             }
+            inFront = true
         } catch (e: Exception) {
             // Not allowed from here right now. The notification listener still keeps us running.
             Log.w(Guard.TAG, "no foreground: $e")
@@ -328,6 +344,9 @@ class GuardService : Service() {
 
         /** Something about our own rights may have changed: try everything again. */
         const val ACTION_AFRESH = "com.essam.holdfast.AFRESH"
+
+        /** Our notification was swiped away, which Android allows since version 14. */
+        private const val ACTION_SWIPED = "com.essam.holdfast.SWIPED"
         const val CHANNEL = "guard"
         private const val NOTE_ID = 1
         private const val STUCK = "stuck"

@@ -36,7 +36,7 @@ The work profile is covered too. English and Arabic.
 ## Honest limits
 
 * **Not yet measured on a real Honor phone.** Holdfast passes its tests on emulators with Android 14,
-  16 and 17. What MagicOS does on top is known from its framework files, from logs, and from other
+  15, 16 and 17. What MagicOS does on top is known from its framework files, from logs, and from other
   people's reports. One good sign: in half an hour of one MagicOS 11 phone's log, all 117 processes
   its memory manager ended had a rank of 500 or worse. Holdfast holds apps at 200. Measurements on
   such a phone come next, and until then this is a pre-release.
@@ -50,13 +50,15 @@ The work profile is covered too. English and Arabic.
   opens it.
 * Google removes the call behind the first grip in later builds of Android 17 (17.0 still has it).
   Holdfast notices, says so, and goes on with the rest.
+* *Mail at once, too* needs Android 11, or 14 with its second update, or newer. The versions between
+  do not read the setting behind it, and Holdfast says so.
 
 ## Install
 
 From a computer, with USB debugging switched on:
 
 ```
-adb install Holdfast-0.9.1.apk
+adb install Holdfast-0.9.2.apk
 ```
 
 Installing the file directly on the phone works too. Your phone may warn about apps from outside
@@ -132,14 +134,16 @@ ask that. To find the answer, the system starts the other app itself.
 Without `signing/signing.properties` (storeFile, storePassword, keyAlias, keyPassword) the debug
 build uses the usual debug key, and the release build comes out unsigned.
 
-The scripts in `scripts/` drive the app on an emulator. They end apps in every way they can think of,
-press "Clear all", put the phone into deep sleep, restart it, and check that everything is back:
+The scripts in `scripts/` drive the app on emulators. They end apps in every way they can think of,
+press "Clear all", put the phone into deep sleep, restart it, do the whole setup through the phone's
+own settings, and check that everything is back. All of them, on two emulators side by side:
 
 ```
-python scripts/test_guard.py app/build/outputs/apk/debug/app-debug.apk
-python scripts/test_storm.py
-python scripts/test_extras.py
+python scripts/run_all.py app/build/outputs/apk/debug/app-debug.apk emulator-5554 emulator-5556
 ```
+
+An emulator needs a Wi-Fi for the setup part: start it with `-feature -WiFiPacketStream`. On a slow or
+busy computer, set `SLOW=3` to stretch every waiting time, and run one emulator at a time.
 
 ## Support
 

@@ -96,6 +96,9 @@ class Guard(
         runCatching { context.packageManager.getPackageUid(PLAY_SERVICES, 0) }.getOrNull()
     }
     private var canLook = false
+
+    /** The question "is it frozen?" was added in an update of Android 16. */
+    private var canSeeFrost = true
     private var blindLooks = 0
     /** The app on the screen, empty while there is none. */
     private var topApp = ""
@@ -121,6 +124,7 @@ class Guard(
         keeps.all().forEach { (key, grip) -> apps[key] = Kept(key, grip) }
         refreshTargets()
         options.renew()
+        proveNoDoze()
         attend()
         look()
         armWatchdog()
@@ -195,7 +199,13 @@ class Guard(
 
     fun setNoDoze(on: Boolean) {
         options.setNoDoze(on)
+        proveNoDoze()
         onChange()
+    }
+
+    /** A switch that is on and does nothing would be a lie. */
+    private fun proveNoDoze() {
+        if (options.noDoze) handler.postDelayed({ if (options.dropNoDozeIfIgnored()) onChange() }, DOZE_PROOF_MS)
     }
 
     fun setAnchor(on: Boolean) {
@@ -381,7 +391,8 @@ class Guard(
             wanted += it.pid
         }
         for (app in apps.values) {
-            val mine = procs.filter(app::owns)
+            // While the work profile has a break, its apps may run on. That is nothing to hold on to.
+            val mine = if (OtherUser.isUp(context, app.key.userId)) procs.filter(app::owns) else emptyList()
             app.processes = mine.size
             if (app.grip.pins) mine.forEach {
                 if (!pins.has(it.pid)) newborn = true
@@ -627,11 +638,16 @@ class Guard(
      * know nothing of it. The kernel does.
      */
     private fun lookForFrost() {
+        if (!canSeeFrost) return
         for (app in apps.values.filter { it.alive && it.mainPid != 0 }) {
             val pid = app.mainPid
             aside.execute {
                 val answer = Sys.cmd("activity", "isfrozen", "$pid").orEmpty()
-                handler.post { if (app.mainPid == pid) onFrost(app, "true" in answer) }
+                handler.post {
+                    if (NO_SUCH_COMMAND in answer) canSeeFrost = false
+                    // Anything else, such as an error, tells us nothing.
+                    if (app.mainPid == pid && ("true" in answer || "false" in answer)) onFrost(app, "true" in answer)
+                }
             }
         }
     }
@@ -688,6 +704,8 @@ class Guard(
         s.reach = options.reach
         s.silenced = reach.unreachable()
         s.noDoze = options.noDoze
+        s.canNoDoze = options.canNoDoze
+        s.canSeeFrost = canSeeFrost
         s.anchor = options.anchor
         val dayAgo = System.currentTimeMillis() - DAY_MS
         s.apps = apps.values.map { it.toState(dayAgo) }
@@ -723,6 +741,7 @@ class Guard(
         const val TAG = "Holdfast"
         private const val NEVER = Long.MAX_VALUE
         private const val PLAY_SERVICES = "com.google.android.gms"
+        private const val NO_SUCH_COMMAND = "Unknown command"
         private val MY_USER = OtherUser.MINE
 
         private const val EVENT_SETTLE_MS = 40L
@@ -747,6 +766,9 @@ class Guard(
         private const val TICK_MS = 3_000L
         private const val AFTER_SCREEN_MS = 30_000L
         private const val LISTENER_MS = 60_000L
+
+        /** By then the system has read a changed setting. */
+        private const val DOZE_PROOF_MS = 1_500L
 
         /**
          * Mobile networks forget a silent connection, some within minutes, and tell nobody. Play

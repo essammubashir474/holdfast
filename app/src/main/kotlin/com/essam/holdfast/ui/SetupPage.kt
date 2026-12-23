@@ -175,18 +175,28 @@ fun openNotificationSettings(context: Context, channel: String? = null) {
     runCatching { context.startActivity(page) }
 }
 
-/** Opens the page with the wireless debugging switch, scrolled to it where the phone supports that. */
+/**
+ * Opens the page with the wireless debugging switch, scrolled to it where the phone supports that.
+ * As long as the developer options are hidden, it opens the page with the build number instead:
+ * tapping that seven times brings them out. Asking for them then only gets a message that is gone
+ * in a moment.
+ */
 fun openDeveloperOptions(context: Context) {
+    val hidden = Settings.Global.getInt(context.contentResolver, Settings.Global.DEVELOPMENT_SETTINGS_ENABLED, 0) == 0
+    if (hidden && runCatching { context.startActivity(aboutPhone()) }.isSuccess) {
+        Toast.makeText(context, R.string.setup_hidden_hint, Toast.LENGTH_LONG).show()
+        return
+    }
     val highlight = Bundle().apply { putString(":settings:fragment_args_key", "toggle_adb_wireless") }
     val developer = Intent(Settings.ACTION_APPLICATION_DEVELOPMENT_SETTINGS)
         .putExtra(":settings:fragment_args_key", "toggle_adb_wireless")
         .putExtra(":settings:show_fragment_args", highlight)
         .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
-    runCatching { context.startActivity(developer) }.onFailure {
-        // Hidden until the build number has been tapped seven times.
-        runCatching { context.startActivity(Intent(Settings.ACTION_DEVICE_INFO_SETTINGS)) }
-    }
+    runCatching { context.startActivity(developer) }.onFailure { runCatching { context.startActivity(aboutPhone()) } }
 }
+
+private fun aboutPhone() = Intent(Settings.ACTION_DEVICE_INFO_SETTINGS)
+    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
 
 @Composable
 private fun WithComputer() {

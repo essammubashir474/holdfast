@@ -56,7 +56,8 @@ class Report(private val context: Context) {
         title("guard")
         line("up since ${time.format(Date(s.runningSince))}")
         line("look=${s.canLook} pin=${s.canPin} watch=${s.canWatch} listening=${s.listening} trouble=[${s.trouble}]")
-        line("reach=${s.reach} silenced=${s.silenced.size} noDoze=${s.noDoze} anchor=${s.anchor}")
+        line("reach=${s.reach} silenced=${s.silenced.size} noDoze=${s.noDoze} canNoDoze=${s.canNoDoze} anchor=${s.anchor}")
+        line("deep sleep: " + Sys.dump("deviceidle").orEmpty().lineSequence().filter { l -> SLEEP_FACTS.any { it in l } }.joinToString { it.trim() })
     }
 
     private fun apps(s: GuardState) {
@@ -64,7 +65,8 @@ class Report(private val context: Context) {
         val lru = Sys.dump("activity", "lru").orEmpty().lines()
         for (a in s.apps) {
             line(
-                "${a.key} grip=${a.grip} alive=${a.alive} held=${a.held} tied=${a.tied} frozen=${a.frozen} exempt=${a.exempt}" +
+                "${a.key} grip=${a.grip} alive=${a.alive} held=${a.held} tied=${a.tied}" +
+                    " frozen=${if (s.canSeeFrost) a.frozen else "?"} exempt=${a.exempt}" +
                     " stuck=${a.stuck} left=${a.left} routes=${a.routes} gone=${a.goneToday} woken=${a.wokenToday}" +
                     " messages=${a.messagesToday} late=${a.lateToday} median=${a.medianDelayMs}",
             )
@@ -134,6 +136,7 @@ class Report(private val context: Context) {
     class Late(val at: Long, val plannedMs: Long, val lateMs: Long)
 
     private companion object {
+        val SLEEP_FACTS = listOf(" light_after_inactive_to=", " inactive_to=", "mState=", "mLightState=", "mLightEnabled=")
         val PROPERTIES = listOf(
             "ro.build.version.magic", "ro.build.version.emui", "ro.product.locale.region", "ro.config.hw_optb",
             "persist.sys.iaware_google_conn", "persist.sys.iaware.mngenhance",

@@ -127,6 +127,7 @@ class DelaysTest {
     fun missingOrImpossibleTimesSayNothing() {
         assertNull(Delays.of(0, now))
         assertNull(Delays.of(now, now), "an app that stamps the moment of posting")
+        assertNull(Delays.of(now - 40, now), "the same, on a slow phone")
         assertNull(Delays.of(now + 60_000, now), "a reminder for the future")
         assertNull(Delays.of(now - 3 * 24 * 60 * 60_000L, now), "an old item shown again")
     }

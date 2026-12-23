@@ -9,7 +9,7 @@ thing: the phone's own pairing server, the code, the encrypted connection, the s
 import sys
 import time
 
-from rig import PKG, Report, adb, sh, wait_for
+from rig import PKG, SHOTS, Report, adb, sh, wait_for
 from shots import nodes, shot, tap
 
 FIRST, SECOND = "Messages", "Calendar"
@@ -34,7 +34,7 @@ def answer(code):
     """Types into the notification, as a person would."""
     sh("cmd statusbar expand-notifications")
     time.sleep(1.5)
-    shot("research/shots", "shade")
+    shot(SHOTS, "shade")
     if not tap("Enter code"):
         return False
     time.sleep(1)
@@ -108,7 +108,7 @@ def main():
     done, took = wait_for(lambda: granted("SET_PROCESS_LIMIT") and granted("DUMP"), 30, step=1)
     r.check("the right code sets everything up", bool(done), f"{took:.0f} s")
     time.sleep(2)
-    shot("research/shots", "pairing-done")
+    shot(SHOTS, "pairing-done")
     r.check("wireless debugging is switched off again", sh("settings get global adb_wifi_enabled") == "0")
     first = user_list()
     r.check("the chosen app is exempt from battery saving", len(first) >= 2, ", ".join(first))
@@ -124,7 +124,7 @@ def main():
     r.check("Holdfast says that the new app is not fully set up", on_screen("One app is not fully set up"))
     tap("Finish")
     time.sleep(1)
-    shot("research/shots", "setup-again")
+    shot(SHOTS, "setup-again")
     tap("Finish")
     # Holdfast has just asked for wireless debugging. Without a Wi-Fi the emulator says no, so once
     # more by hand.
@@ -132,9 +132,12 @@ def main():
     sh("setprop persist.adb.tls_server.enable 0; sleep 1; setprop persist.adb.tls_server.enable 1")
     more, took = wait_for(lambda: len(user_list()) > len(first), 45, step=1)
     r.check("one tap finishes it, without a code", bool(more), f"{took:.0f} s, " + ", ".join(user_list()))
+    if on_screen("Allow"):
+        # An emulator that does have a Wi-Fi asks about it, on top of the page.
+        tap("Allow")
     done, took = wait_for(lambda: on_screen("Everything is in place"), 15, step=1)
     r.check("and the page says so", bool(done))
-    shot("research/shots", "setup-again-done")
+    shot(SHOTS, "setup-again-done")
     print(sh("logcat -d -s Holdfast:* | tail -40"))
     return r.finish()
 

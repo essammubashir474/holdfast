@@ -189,6 +189,7 @@
     <string name="setup_phone_3">Choose “Pair device with pairing code”. The phone shows six digits.</string>
     <string name="setup_phone_4">Type them into the notification from Holdfast, and leave the page with the digits open while you do.</string>
     <string name="setup_phone_button">Start</string>
+    <string name="setup_hidden_hint">Tap the build number seven times. Then come back and tap Start again.</string>
     <string name="setup_developer_hint">No developer options? Open “About phone” and tap the build number seven times.</string>
     <string name="setup_known_text">This phone may still know Holdfast. Turn Wi‑Fi on and tap, and allow it if the phone asks about the network. If it has forgotten Holdfast, the steps appear here.</string>
     <string name="setup_waiting">Still to be exempted from battery saving: %s.</string>
@@ -242,6 +243,7 @@
 
     <!-- Settings -->
     <string name="doze_title">Mail at once, too</string>
+    <string name="doze_impossible">The Android version on this phone does not allow this.</string>
     <string name="doze_text">Android holds back less urgent messages, mostly mail, while the phone lies still. With this on they arrive at once. It uses more battery.</string>
     <string name="anchor_title">Firmer hold</string>
     <string name="anchor_text">For phones that still close apps you hold. Uses a rank Android gives to accessibility services. Holdfast sees nothing of your screen. Some bank apps refuse to start while it is on.</string>

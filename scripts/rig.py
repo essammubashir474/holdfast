@@ -7,12 +7,26 @@ import time
 ADB = os.environ.get("ADB") or os.path.join(
     os.environ["LOCALAPPDATA"], "Android", "Sdk", "platform-tools", "adb.exe")
 SERIAL = os.environ.get("ANDROID_SERIAL", "emulator-5590")
+
+# For a server that these scripts have to start. Several emulators with a Wi-Fi announce the same
+# names, and that crashes the network discovery of adb 36 together with the whole server. The second
+# one lets it find emulators by itself above port 5585.
+os.environ.setdefault("ADB_MDNS", "0")
+os.environ.setdefault("ADB_LOCAL_TRANSPORT_MAX_PORT", "5600")
 PKG = "com.essam.holdfast"
 HOOK = PKG + "/.debug.TestReceiver"
 
+# Several emulators may be at it at the same time. Not part of the repository.
+SHOTS = os.path.join("research", "shots", SERIAL)
+os.makedirs(SHOTS, exist_ok=True)
+
+
+# How many times slower than usual this computer is. All waiting times grow with it.
+SLOW = float(os.environ.get("SLOW", "1"))
+
 
 def adb(*args, timeout=60):
-    r = subprocess.run([ADB, "-s", SERIAL, *args], capture_output=True, timeout=timeout)
+    r = subprocess.run([ADB, "-s", SERIAL, *args], capture_output=True, timeout=timeout * SLOW)
     return (r.stdout + r.stderr).decode("utf-8", "replace").replace("\r", "")
 
 
@@ -68,7 +82,7 @@ def wait_for(check, seconds, step=0.15):
         waited = time.monotonic() - start
         if value:
             return value, waited
-        if waited > seconds:
+        if waited > seconds * SLOW:
             return None, waited
         time.sleep(step)
 

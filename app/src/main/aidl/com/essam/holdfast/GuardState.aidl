@@ -27,6 +27,10 @@ parcelable GuardState {
     List<String> silenced;
     /** The phone may not hold back less urgent messages while it lies still. */
     boolean noDoze;
+    /** This phone can be told so. */
+    boolean canNoDoze;
+    /** This phone can tell whether it has frozen an app. */
+    boolean canSeeFrost;
     /** The guard stands on an accessibility service, for a higher rank. */
     boolean anchor;
 

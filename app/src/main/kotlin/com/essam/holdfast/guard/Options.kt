@@ -1,6 +1,7 @@
 package com.essam.holdfast.guard
 
 import android.content.Context
+import android.os.Build
 import android.provider.Settings
 import android.util.Log
 import com.essam.holdfast.sys.Sys
@@ -50,8 +51,14 @@ class Options(private val context: Context) {
      */
     val noDoze: Boolean get() = prefs.getBoolean("noDoze", false)
 
+    /**
+     * Android 12 to 14 do not look at that setting, until the second update of 14 brought it back.
+     * What a maker has changed shows only once it was tried, see [dropNoDozeIfIgnored].
+     */
+    val canNoDoze: Boolean get() = DOZE_IS_READ && prefs.getString("dozeIgnored", null) != Build.FINGERPRINT
+
     fun setNoDoze(on: Boolean) {
-        if (on == noDoze) return
+        if (on == noDoze || (on && !canNoDoze)) return
         try {
             if (on) {
                 // Without knowing what was there it could not be put back.
@@ -74,11 +81,24 @@ class Options(private val context: Context) {
         }
     }
 
+    /** Takes the setting back if the phone does not follow it. Returns whether it had to. */
+    fun dropNoDozeIfIgnored(): Boolean {
+        val inForce = Sys.dump("deviceidle")?.lineSequence()?.firstOrNull { "light_after_inactive_to=" in it }
+        // Thirty days, whichever way the phone writes that.
+        if (!noDoze || inForce == null || "30d" in inForce || "2592000" in inForce) return false
+        Log.w(Guard.TAG, "the phone ignores the sleep setting: ${inForce.trim()}")
+        setNoDoze(false)
+        prefs.edit().putString("dozeIgnored", Build.FINGERPRINT).apply()
+        return true
+    }
+
     /** Brings the switch and the phone's setting together again, if one of them was lost. */
     fun renew() {
         // A force-stop takes it out.
         if (anchor) runCatching { Anchor.set(context, true) }
-        if (noDoze) {
+        if (noDoze && !canNoDoze) {
+            setNoDoze(false)
+        } else if (noDoze) {
             // "undo" removes the setting, for example.
             runCatching { Settings.Global.putString(context.contentResolver, DOZE, NEVER_DOZE) }
         } else if (!prefs.contains("noDoze")) {
@@ -97,6 +117,12 @@ class Options(private val context: Context) {
 
     companion object {
         private const val DOZE = "device_idle_constants"
+
+        /** Where the system does not read it, its name is not in there either. */
+        private val DOZE_IS_READ = runCatching {
+            Sys.unlock()
+            Settings.Global::class.java.getField("DEVICE_IDLE_CONSTANTS")
+        }.isSuccess
 
         /** Thirty days without use before the phone may doze off: never. Also known to setup.sh. */
         private const val NEVER_DOZE =

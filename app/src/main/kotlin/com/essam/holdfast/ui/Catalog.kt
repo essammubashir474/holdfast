@@ -3,6 +3,7 @@ package com.essam.holdfast.ui
 import android.content.Context
 import android.content.pm.ApplicationInfo
 import android.content.pm.LauncherApps
+import android.os.Build
 import android.os.Process
 import android.os.UserHandle
 import android.os.UserManager
@@ -34,6 +35,8 @@ class Catalog(private val context: Context) {
             val userId = user.hashCode()
             runCatching { launcherApps.getActivityList(null, user) }.getOrDefault(emptyList())
                 .filter { it.applicationInfo.packageName != context.packageName }
+                // Only its icon is left of an archived app. There is nothing that could run.
+                .filter { Build.VERSION.SDK_INT < 35 || !(it.activityInfo.isArchived || it.applicationInfo.isArchived) }
                 .distinctBy { it.applicationInfo.packageName }
                 .map {
                     val info = it.applicationInfo

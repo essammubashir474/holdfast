@@ -67,8 +67,14 @@ class PairingService : Service() {
         when (intent?.action) {
             ACTION_CODE -> RemoteInput.getResultsFromIntent(intent)?.getCharSequence(KEY_CODE)
                 ?.let { wireless.onCode(it.toString()) }
-            ACTION_STOP -> stopSelf()
+            ACTION_STOP -> {
+                stopSelf()
+                return START_NOT_STICKY
+            }
         }
+        // Since Android 14 it can be swiped away, but there is no other place for the code. And the
+        // same mistake made twice wants to be answered twice.
+        show(wireless.state.value, quietly = intent?.action == ACTION_SWIPED)
         return START_NOT_STICKY
     }
 
@@ -80,7 +86,7 @@ class PairingService : Service() {
         super.onDestroy()
     }
 
-    private fun show(state: Wireless.State) {
+    private fun show(state: Wireless.State, quietly: Boolean = false) {
         val (title, text) = when (state) {
             Wireless.State.Off, Wireless.State.Waiting -> R.string.pairing_waiting_title to R.string.pairing_waiting_text
             Wireless.State.CodeWanted -> R.string.pairing_code_title to R.string.pairing_code_text
@@ -88,6 +94,7 @@ class PairingService : Service() {
             Wireless.State.Done -> R.string.setup_done_title to R.string.pairing_done_text
             is Wireless.State.Failed -> R.string.pairing_failed_title to textOf(state.why)
         }
+        val wantsCode = state == Wireless.State.CodeWanted || state is Wireless.State.Failed
         val open = PendingIntent.getActivity(
             this, 1, Intent(this, MainActivity::class.java), PendingIntent.FLAG_IMMUTABLE,
         )
@@ -99,10 +106,20 @@ class PairingService : Service() {
             .setOngoing(state != Wireless.State.Done)
             // Pops up once, when the code is wanted; everything else stays quiet.
             .setOnlyAlertOnce(state != Wireless.State.CodeWanted)
-            .setContentIntent(open)
+            // Leaving the page with the digits makes them worthless, so a tap must not lead away.
+            .setContentIntent(open.takeUnless { state == Wireless.State.CodeWanted })
             // On its own, so that the button is not folded away with other notifications.
             .setGroup(CHANNEL)
-        if (state == Wireless.State.CodeWanted || state is Wireless.State.Failed) note.addAction(codeAction())
+            // Left to a summary that does not exist, the alert is not given at all.
+            .setGroupAlertBehavior(if (quietly) Notification.GROUP_ALERT_SUMMARY else Notification.GROUP_ALERT_ALL)
+        if (wantsCode) {
+            note.addAction(codeAction())
+                // Swiped away, the place for the code comes back at once. The others are only news.
+                .setDeleteIntent(command(4, ACTION_SWIPED))
+                // In colour it goes to the top of the list, above any chat. Further down it would be
+                // folded up, and the button with it.
+                .setColorized(true).setColor(getColor(R.color.icon_ground))
+        }
         if (state != Wireless.State.Done) note.addAction(stopAction())
         try {
             if (Build.VERSION.SDK_INT >= 34) {
@@ -134,11 +151,12 @@ class PairingService : Service() {
     }
 
     private fun stopAction(): Notification.Action {
-        val stop = PendingIntent.getService(
-            this, 3, Intent(this, PairingService::class.java).setAction(ACTION_STOP), PendingIntent.FLAG_IMMUTABLE,
-        )
-        return Notification.Action.Builder(null, getString(R.string.cancel), stop).build()
+        return Notification.Action.Builder(null, getString(R.string.cancel), command(3, ACTION_STOP)).build()
     }
+
+    private fun command(id: Int, action: String) = PendingIntent.getService(
+        this, id, Intent(this, PairingService::class.java).setAction(action), PendingIntent.FLAG_IMMUTABLE,
+    )
 
     companion object {
         const val CHANNEL = "pairing"
@@ -146,6 +164,7 @@ class PairingService : Service() {
         private const val KEY_CODE = "code"
         private const val ACTION_CODE = "code"
         private const val ACTION_STOP = "stop"
+        private const val ACTION_SWIPED = "swiped"
         private const val PATIENCE_MS = 10 * 60_000L
 
         private val shared = MutableStateFlow<Wireless.State>(Wireless.State.Off)

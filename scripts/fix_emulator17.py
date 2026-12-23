@@ -53,27 +53,34 @@ def without_check(code):
 
 def main():
     wait_for(lambda: adb("get-state").strip() == "device", 120, step=2)
-    adb("root")
-    time.sleep(2)
-    adb("wait-for-device")
-    if sh("id -u") != "0":
+
+    def is_admin():
+        # Whenever something restarts in there, the connection is gone for a moment.
+        if sh("id -u") == "0":
+            return True
+        adb("root")
+        return False
+
+    if not wait_for(is_admin, 150, step=4)[0]:
         sys.exit("this image does not allow admin access")
     with tempfile.TemporaryDirectory() as folder:
         here, there = os.path.join(folder, "original.so"), os.path.join(folder, "patched.so")
-        adb("pull", LIBRARY, here)
+        if not wait_for(lambda: "1 file pulled" in adb("pull", LIBRARY, here), 90, step=4)[0]:
+            sys.exit("the library cannot be read")
         with open(here, "rb") as f:
             patched = without_check(f.read())
         if patched is None:
             sys.exit("nothing to do: this image has no such check")
         with open(there, "wb") as f:
             f.write(patched)
-        adb("push", there, COPY)
+        if not wait_for(lambda: "1 file pushed" in adb("push", there, COPY), 90, step=4)[0]:
+            sys.exit("the repaired library cannot be written")
     print(sh(
         f"stop; chown root:root {COPY}; chmod 644 {COPY}; chcon u:object_r:same_process_hal_file:s0 {COPY}; "
         f"nsenter -t 1 -m -- mount --bind {COPY} {LIBRARY}; ls -Z {LIBRARY}; "
         "setprop ctl.restart surfaceflinger; sleep 2; start"))
     time.sleep(15)
-    up, took = wait_for(lambda: sh("getprop sys.boot_completed") == "1", 240, step=3)
+    up, took = wait_for(lambda: sh("getprop sys.boot_completed") == "1", 900, step=5)
     print("Android", sh("getprop ro.build.version.release"), "is up" if up else "did not come up", f"after {took + 15:.0f} s")
     return 0 if up else 1
 

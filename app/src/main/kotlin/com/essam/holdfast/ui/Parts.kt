@@ -143,17 +143,17 @@ fun QuietButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier
 
 /** A setting that is on or off. The whole row can be tapped. */
 @Composable
-fun SwitchRow(title: String, note: String?, on: Boolean, onChange: (Boolean) -> Unit) {
+fun SwitchRow(title: String, note: String?, on: Boolean, onChange: (Boolean) -> Unit, enabled: Boolean = true) {
     Row(
-        Modifier.fillMaxWidth().toggleable(on, role = Role.Switch, onValueChange = onChange).heightIn(min = 56.dp)
+        Modifier.fillMaxWidth().toggleable(on, enabled, Role.Switch, onValueChange = onChange).heightIn(min = 56.dp)
             .padding(horizontal = 20.dp, vertical = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Column(Modifier.weight(1f).padding(end = 16.dp)) {
-            Text(title, style = Type.name, color = tones.ink)
+            Text(title, style = Type.name, color = if (enabled) tones.ink else tones.soft)
             if (note != null) Text(note, style = Type.small, color = tones.soft)
         }
-        Switch(
+        if (enabled) Switch(
             on, null,
             colors = SwitchDefaults.colors(
                 checkedThumbColor = tones.card, checkedTrackColor = tones.live,

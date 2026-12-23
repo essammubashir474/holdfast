@@ -6,14 +6,22 @@
 import sys
 import time
 
+import fix_emulator17
 from rig import PKG, Report, adb, hook, pid, sh, state, wait_for
 
 
 def main():
     r = Report()
     if "reboot" in sys.argv[1:]:
+        version = sh("getprop ro.build.version.release")
         adb("reboot")
         time.sleep(8)
+        if version == "17":
+            # These images need a repair after every restart.
+            try:
+                fix_emulator17.main()
+            except SystemExit as nothing:
+                print(nothing)
     ok, took = wait_for(lambda: sh("getprop sys.boot_completed") == "1", 200, step=2)
     r.check("started up", bool(ok), f"{took:.0f} s")
     sh("input keyevent WAKEUP; wm dismiss-keyguard")

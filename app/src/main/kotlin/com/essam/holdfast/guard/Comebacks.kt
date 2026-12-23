@@ -76,19 +76,23 @@ class NotificationWatch : NotificationListenerService() {
         if (sbn.isOngoing || sbn.packageName == packageName) return
         if (sbn.notification.flags and Notification.FLAG_GROUP_SUMMARY != 0) return
         // Only the two times are used. The content is not looked at.
-        val sent = sentAt(sbn.notification)
+        val sent = sentAt(sbn.notification, sbn.postTime)
         // Sent before that: it may have been waiting for the phone to be switched on.
         if (sent < countedFrom || (seen.put(sbn.key, sent) ?: 0) >= sent) return
         val delay = Delays.of(sent, sbn.postTime) ?: return
         GuardService.instance?.onMessage(sbn.packageName, sbn.user.hashCode(), delay)
     }
 
-    /** Chat apps give every message its time. For the others, the time on the notification has to do. */
-    private fun sentAt(note: Notification): Long {
+    /**
+     * Chat apps give every message its time. For the others, the time on the notification has to do.
+     * So it does for messages with a login code in them: since Android 15 we are handed a blank one
+     * in their place, which carries the moment it was handed to us.
+     */
+    private fun sentAt(note: Notification, postedAt: Long): Long {
         @Suppress("DEPRECATION")
         val messages = note.extras.getParcelableArray(Notification.EXTRA_MESSAGES)
-        return Notification.MessagingStyle.Message.getMessagesFromBundleArray(messages)
-            .maxOfOrNull { it.timestamp } ?: note.`when`
+        val newest = Notification.MessagingStyle.Message.getMessagesFromBundleArray(messages).maxOfOrNull { it.timestamp }
+        return if (newest == null || newest >= postedAt) note.`when` else newest
     }
 
     companion object {

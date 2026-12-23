@@ -67,6 +67,9 @@ class MainActivity : ComponentActivity() {
     /** Counts how often the owner was asked to show us the list of apps. */
     private var asked by mutableIntStateOf(0)
 
+    /** The switch for notification access was shown already, and access is still missing. */
+    private var listenerTried = false
+
     /** The owner does not want notifications from us, although the setup needs one. */
     private var refused by mutableStateOf(false)
 
@@ -112,7 +115,15 @@ class MainActivity : ComponentActivity() {
                 // Kept here, so that coming back from an app finds the list where it was left.
                 val homeList = rememberLazyListState()
                 when (val at = place) {
-                    Place.Home -> Home(snapshot, r, catalog, maker, homeList, ::openListenerSettings) { place = it }
+                    Place.Home -> Home(
+                        snapshot, r, catalog, maker, homeList,
+                        onListener = {
+                            // Android 13 and 14 may lock this switch for an app whose update came
+                            // as a file. If it did not help the first time, the setup does.
+                            if (listenerTried && Build.VERSION.SDK_INT in 33..34) place = Place.Setup else openListenerSettings()
+                            listenerTried = true
+                        },
+                    ) { place = it }
                     Place.Setup -> SetupPage(
                         r, apps.filter { it.installed && !it.exempt }.map { it.key }, catalog, refused, ::startPairing, home,
                     )
@@ -167,6 +178,7 @@ class MainActivity : ComponentActivity() {
 
     private fun refreshRights() {
         val now = Rights.read(this)
+        if (now.listen) listenerTried = false
         if (now != rights) {
             rights = now
             // The guard has to try again with what it was just given.
