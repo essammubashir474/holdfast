@@ -107,7 +107,13 @@ class ReachPolicyTest {
     @Test
     fun anOldRecordProvesNothing() {
         // Stopped by hand last week, opened yesterday, silenced by the phone since.
-        assertFalse(ReachPolicy.isWanted(by = null, ExitCause.FORCE_STOP, exitAt = 100, usedAt = 200))
-        assertFalse(ReachPolicy.isWanted(by = null, null, exitAt = 0, usedAt = 200))
+        assertFalse(ReachPolicy.isWanted(by = null, ExitCause.FORCE_STOP, exitAt = 1 * minute, usedAt = 2 * minute))
+        assertFalse(ReachPolicy.isWanted(by = null, null, exitAt = 0, usedAt = 2 * minute))
+    }
+
+    @Test
+    fun stoppedWhileItWasOnTheScreen() {
+        // Its end is what the system then notes as its last use, a moment later.
+        assertTrue(ReachPolicy.isWanted(by = null, ExitCause.FORCE_STOP, exitAt = 1 * minute, usedAt = 1 * minute + 400))
     }
 }

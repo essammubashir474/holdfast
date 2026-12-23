@@ -139,7 +139,7 @@ class Watchdog : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
         // The next one first, so that the chain survives whatever happens below.
         arm(context)
-        GuardService.start(context, GuardService.ACTION_TICK)
+        GuardService.start(context, GuardService.ACTION_ALARM)
     }
 
     companion object {

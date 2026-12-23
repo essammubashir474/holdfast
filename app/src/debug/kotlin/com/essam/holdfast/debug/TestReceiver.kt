@@ -57,6 +57,7 @@ class TestReceiver : BroadcastReceiver() {
             }
             "journal" -> guard.events(key, 0, intent.getIntExtra("limit", 20))
                 .joinToString(" | ") { "${it.kind} ${it.app} ${it.value} ${it.detail} ${it.text} #${it.id}" }
+            "report" -> guard.report().let { "$it ${java.io.File(it).length()} bytes: " + java.io.File(it).readText().take(20_000) }
             else -> "?"
         }
     }

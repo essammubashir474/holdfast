@@ -230,12 +230,12 @@
     <string name="setup_phone_title">من هذا الهاتف</string>
     <string name="setup_phone_text">تحتاج إلى شبكة Wi‑Fi، لا إلى كمبيوتر. يستغرق ذلك نحو دقيقة.</string>
     <string name="setup_phone_1">اضغط «ابدأ». تُفتح خيارات المطوّر.</string>
-    <string name="setup_phone_2">شغّل «تصحيح الأخطاء اللاسلكي»، ثم اضغط على اسمه.</string>
+    <string name="setup_phone_2">شغّل «تصحيح الأخطاء اللاسلكي» واسمح به لهذه الشبكة، ثم اضغط على اسمه.</string>
     <string name="setup_phone_3">اختر «إقران الجهاز باستخدام رمز الإقران». يعرض الهاتف ستة أرقام.</string>
     <string name="setup_phone_4">اكتبها في إشعار Holdfast، واترك صفحة الأرقام مفتوحة أثناء ذلك.</string>
     <string name="setup_phone_button">ابدأ</string>
     <string name="setup_developer_hint">لا تجد خيارات المطوّر؟ افتح «حول الهاتف» واضغط على رقم الإصدار سبع مرات.</string>
-    <string name="setup_known_text">قد يكون الهاتف ما زال يعرف Holdfast. شغّل Wi‑Fi واضغط، وإن كان قد نسيه فستظهر الخطوات هنا.</string>
+    <string name="setup_known_text">قد يكون الهاتف ما زال يعرف Holdfast. شغّل Wi‑Fi واضغط، واسمح بذلك إن سألك الهاتف عن الشبكة. وإن كان قد نسي Holdfast فستظهر الخطوات هنا.</string>
     <string name="setup_waiting">بقي إعفاء هذه من توفير البطارية: %s.</string>
     <string name="comma">"، "</string>
     <string name="undo_title">التراجع عن كل شيء</string>
@@ -294,6 +294,9 @@
     <string name="icon_text">يعرض أندرويد أيقونة أثناء عمل Holdfast. يمكنك إخفاؤها، وسيواصل العمل.</string>
     <string name="support_title">ادعم Holdfast</string>
     <string name="support_text">Holdfast مجاني وبلا إعلانات.</string>
+    <string name="report_title">مشاركة تقرير</string>
+    <string name="report_text">للأسئلة والأعطال. يذكر التطبيقات المحمية ومتى أُغلقت ولماذا. وأنت من يختار إلى أين يُرسل.</string>
+    <string name="report_writing">تجري كتابته…</string>
     <string name="source_title">الشيفرة المصدرية</string>
     <string name="version">الإصدار %s</string>
 

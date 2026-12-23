@@ -1,7 +1,7 @@
 """The parts around the guard: silenced apps, the message line, exemptions and their undo, Doze,
 and Holdfast itself being force-stopped.
 
-    python scripts/test_extras.py [silenced] [line] [setup] [doze] [anchor] [stopped]
+    python scripts/test_extras.py [silenced] [line] [setup] [doze] [anchor] [sharing] [stopped]
 
 Run test_guard.py first; it installs the app and does the setup.
 """
@@ -157,6 +157,16 @@ def anchor(r):
         hook("drop", key=tied)
 
 
+def sharing(r):
+    """The file its owner may share. Other apps are counted in it, but not named."""
+    text = hook("report")
+    parts = dict(re.findall(r"== ([^\n]+)\n(.*?)(?=\n== |\Z)", text, re.S))
+    r.check("the report is written", {"guard", "kept apps", "how all apps ended, counted"} <= set(parts), ", ".join(parts))
+    r.check("it names the kept apps", KEPT[0] in parts.get("kept apps", ""))
+    counted = parts.get("how all apps ended, counted", "")
+    r.check("and no others", " x " in counted and not re.search(r"\bcom\.\w+", counted), counted[:80].replace("\n", "; "))
+
+
 def stopped(r):
     """Not by Holdfast's own choice: some cleaners force-stop everything in reach."""
     old = pid(PKG + ":guard")
@@ -171,7 +181,7 @@ def stopped(r):
 
 
 if __name__ == "__main__":
-    wanted = sys.argv[1:] or ["silenced", "line", "setup", "doze", "anchor", "stopped"]
+    wanted = sys.argv[1:] or ["silenced", "line", "setup", "doze", "anchor", "sharing", "stopped"]
     report = Report()
     for app in KEPT:
         hook("keep", key=app, grip=0)

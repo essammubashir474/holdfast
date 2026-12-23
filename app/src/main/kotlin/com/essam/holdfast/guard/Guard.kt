@@ -112,6 +112,9 @@ class Guard(
     private var scanAt = Long.MAX_VALUE
     private var settle = 0
     private var stuck: List<AppKey> = emptyList()
+    private var alarmDue = 0L
+    private var alarmIn = 0L
+    private val alarms = ArrayDeque<Report.Late>()
 
     fun start(blindSince: Long) {
         this.blindSince = blindSince
@@ -241,6 +244,16 @@ class Guard(
         lookSoon(500)
     }
 
+    /** The alarm went off. Some phones let it come when it suits them, so that is worth a note. */
+    fun onAlarm() {
+        val now = SystemClock.elapsedRealtime()
+        if (alarmDue != 0L) {
+            alarms += Report.Late(System.currentTimeMillis(), alarmIn, now - alarmDue)
+            if (alarms.size > 200) alarms.removeFirst()
+        }
+        tick()
+    }
+
     /** Regular check, for whatever the events may have missed. */
     fun tick() {
         stayAwake(TICK_MS)
@@ -270,7 +283,19 @@ class Guard(
     }
 
     private fun armWatchdog() {
-        Watchdog.arm(context, if (push.onMobileData) MOBILE_TICK_MS else Watchdog.PERIOD_MS)
+        alarmIn = if (push.onMobileData) MOBILE_TICK_MS else Watchdog.PERIOD_MS
+        alarmDue = SystemClock.elapsedRealtime() + alarmIn
+        Watchdog.arm(context, alarmIn)
+    }
+
+    /** Hands [then] a file about what this phone does to its apps, on another thread. */
+    fun report(listening: Boolean, then: (java.io.File?) -> Unit) {
+        val state = state(listening)
+        val events = journal.events("", System.currentTimeMillis() - 3 * DAY_MS, 1_500)
+        val late = alarms.toList()
+        aside.execute {
+            then(runCatching { Report(context).write(state, events, late) }.onFailure { Log.w(TAG, "no report: $it") }.getOrNull())
+        }
     }
 
     private fun stayAwake(ms: Long) {

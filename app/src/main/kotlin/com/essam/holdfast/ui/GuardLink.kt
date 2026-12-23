@@ -89,6 +89,9 @@ class GuardLink(private val context: Context) {
     fun setNoDoze(on: Boolean) = ask { it.setNoDoze(on) }
     fun setAnchor(on: Boolean) = ask { it.setAnchor(on) }
 
+    /** Delivers the path of the report on the worker thread, or an empty text. */
+    fun report(onResult: (String) -> Unit) = ask { onResult(runCatching { it.report() }.getOrDefault("")) }
+
     /** Older history of one app, delivered on the worker thread. */
     fun history(key: String, onResult: (List<JournalLine>) -> Unit) = ask {
         onResult(it.events(key, 0, 300))

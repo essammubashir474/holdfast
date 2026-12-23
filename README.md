@@ -35,8 +35,8 @@ The work profile is covered too. English and Arabic.
 
 ## Honest limits
 
-* **Not yet measured on a real Honor phone.** Holdfast passes its tests on emulators with Android 14
-  and 16. What MagicOS does on top is known from its framework files, from logs, and from other
+* **Not yet measured on a real Honor phone.** Holdfast passes its tests on emulators with Android 14,
+  16 and 17. What MagicOS does on top is known from its framework files, from logs, and from other
   people's reports. One good sign: in half an hour of one MagicOS 11 phone's log, all 117 processes
   its memory manager ended had a rank of 500 or worse. Holdfast holds apps at 200. Measurements on
   such a phone come next, and until then this is a pre-release.
@@ -48,15 +48,15 @@ The work profile is covered too. English and Arabic.
   asleep*. Holdfast shows you where they are. They matter a lot.
 * Some phones may refuse every quiet way of starting an app. Holdfast then tells you, and one tap
   opens it.
-* Google removes the call behind the first grip in later builds of Android 17. Holdfast notices, says
-  so, and goes on with the rest.
+* Google removes the call behind the first grip in later builds of Android 17 (17.0 still has it).
+  Holdfast notices, says so, and goes on with the rest.
 
 ## Install
 
 From a computer, with USB debugging switched on:
 
 ```
-adb install Holdfast-0.9.apk
+adb install Holdfast-0.9.1.apk
 ```
 
 Installing the file directly on the phone works too. Your phone may warn about apps from outside
@@ -103,6 +103,10 @@ Run it *before* you uninstall Holdfast, and restart the phone once afterwards.
 Holdfast has no server, no analytics and no ads. The internet permission is used for one thing only:
 talking to this phone's own debugging service at `127.0.0.1` during the setup. Of your notifications
 it looks at the time, never at the text.
+
+*Settings > Share a report* writes a text file about what your phone did to the apps you hold: when
+they ended, why, and at which rank. It names those apps, counts all others without names, and goes
+only where you send it. Such a report from a phone that closes a lot is the best help there is.
 
 ## How it works
 

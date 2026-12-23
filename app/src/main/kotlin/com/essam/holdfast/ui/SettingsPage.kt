@@ -1,5 +1,7 @@
 package com.essam.holdfast.ui
 
+import android.content.ClipData
+import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import androidx.compose.foundation.clickable
@@ -16,6 +18,10 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -23,10 +29,12 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
+import androidx.core.content.FileProvider
 import com.essam.holdfast.BuildConfig
 import com.essam.holdfast.GuardState
 import com.essam.holdfast.R
 import com.essam.holdfast.guard.GuardService
+import java.io.File
 
 private const val SOURCE = "https://github.com/essammubashir474/holdfast"
 private const val KOFI = "https://ko-fi.com/essam474"
@@ -35,6 +43,7 @@ private const val LIBERAPAY = "https://liberapay.com/essam474"
 @Composable
 fun SettingsPage(rights: Rights, guard: GuardState?, link: GuardLink, maker: Maker, go: (Place) -> Unit, onBack: () -> Unit) {
     val context = LocalContext.current
+    var writing by remember { mutableStateOf(false) }
     fun open(url: String) {
         runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url))) }
     }
@@ -79,6 +88,19 @@ fun SettingsPage(rights: Rights, guard: GuardState?, link: GuardLink, maker: Mak
             }
             Space(24.dp)
             Card(pad = 0.dp) {
+                Line(
+                    stringResource(R.string.report_title),
+                    stringResource(if (writing) R.string.report_writing else R.string.report_text),
+                ) {
+                    if (!writing) {
+                        writing = true
+                        link.report { path ->
+                            writing = false
+                            if (path.isNotEmpty()) share(context, File(path))
+                        }
+                    }
+                }
+                Divider()
                 Line(stringResource(R.string.source_title), "GitHub") { open(SOURCE) }
             }
             Text(
@@ -87,6 +109,15 @@ fun SettingsPage(rights: Rights, guard: GuardState?, link: GuardLink, maker: Mak
             )
         }
     }
+}
+
+/** The owner chooses where it goes. */
+private fun share(context: Context, file: File) {
+    val uri = FileProvider.getUriForFile(context, "${context.packageName}.files", file)
+    val send = Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_STREAM, uri)
+        .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+    send.clipData = ClipData.newRawUri(null, uri)
+    runCatching { context.startActivity(Intent.createChooser(send, null)) }
 }
 
 @Composable

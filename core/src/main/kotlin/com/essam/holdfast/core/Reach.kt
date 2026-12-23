@@ -70,6 +70,9 @@ class ReachPolicy {
         private const val PER_HOUR = 3
         private const val PER_DAY = 8
 
+        /** Ending an app that is on the screen counts as its last use, too. */
+        private const val SAME_MOMENT_MS = 10_000L
+
         /** Where a person, or a tool a person has set up, stops an app on purpose. */
         private val BY_HAND = setOf("com.android.settings", "com.android.shell")
 
@@ -84,7 +87,7 @@ class ReachPolicy {
         fun isWanted(by: String?, exit: ExitCause?, exitAt: Long, usedAt: Long): Boolean = when {
             by in BY_HAND -> true
             // An older record is about an earlier stop: the app has been opened since.
-            exit == null || exitAt < usedAt -> false
+            exit == null || exitAt < usedAt - SAME_MOMENT_MS -> false
             // The phone's cleaners sign their work. An unsigned one came from the Settings page.
             else -> exit == ExitCause.FORCE_STOP
         }

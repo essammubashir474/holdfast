@@ -125,6 +125,17 @@
             </intent-filter>
         </receiver>
 
+        <!-- Hands the report to the app its owner picks, and nothing else. -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.files"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/files" />
+        </provider>
+
         <receiver
             android:name=".guard.Watchdog"
             android:exported="false"

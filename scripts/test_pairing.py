@@ -34,6 +34,7 @@ def answer(code):
     """Types into the notification, as a person would."""
     sh("cmd statusbar expand-notifications")
     time.sleep(1.5)
+    shot("research/shots", "shade")
     if not tap("Enter code"):
         return False
     time.sleep(1)

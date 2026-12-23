@@ -185,12 +185,12 @@
     <string name="setup_phone_title">On this phone</string>
     <string name="setup_phone_text">Needs Wi‑Fi, but no computer. It takes about a minute.</string>
     <string name="setup_phone_1">Tap Start. The developer options open.</string>
-    <string name="setup_phone_2">Turn on Wireless debugging, then tap its name.</string>
+    <string name="setup_phone_2">Turn on Wireless debugging and allow it for this network. Then tap its name.</string>
     <string name="setup_phone_3">Choose “Pair device with pairing code”. The phone shows six digits.</string>
     <string name="setup_phone_4">Type them into the notification from Holdfast, and leave the page with the digits open while you do.</string>
     <string name="setup_phone_button">Start</string>
     <string name="setup_developer_hint">No developer options? Open “About phone” and tap the build number seven times.</string>
-    <string name="setup_known_text">This phone may still know Holdfast. Turn Wi‑Fi on and tap. If it has forgotten, the steps appear here.</string>
+    <string name="setup_known_text">This phone may still know Holdfast. Turn Wi‑Fi on and tap, and allow it if the phone asks about the network. If it has forgotten Holdfast, the steps appear here.</string>
     <string name="setup_waiting">Still to be exempted from battery saving: %s.</string>
     <string name="comma">", "</string>
     <string name="undo_title">Taking it back</string>
@@ -249,6 +249,9 @@
     <string name="icon_text">Android shows an icon while Holdfast works. You can switch it off; Holdfast keeps running.</string>
     <string name="support_title">Support Holdfast</string>
     <string name="support_text">Holdfast is free and has no ads.</string>
+    <string name="report_title">Share a report</string>
+    <string name="report_text">For questions and faults. It names the apps you hold, and when and why they were closed. You choose where it goes.</string>
+    <string name="report_writing">Writing it…</string>
     <string name="source_title">Source code</string>
     <string name="version">Version %s</string>
 

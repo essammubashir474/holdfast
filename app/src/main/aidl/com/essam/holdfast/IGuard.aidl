@@ -19,4 +19,6 @@ interface IGuard {
     void setReach(boolean on);
     void setNoDoze(boolean on);
     void setAnchor(boolean on);
+    /** Writes a text file about what this phone does to its apps, and tells where it is. Takes seconds. */
+    String report();
 }

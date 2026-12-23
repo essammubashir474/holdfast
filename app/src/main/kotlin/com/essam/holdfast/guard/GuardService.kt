@@ -32,7 +32,9 @@ import com.essam.holdfast.JournalLine
 import com.essam.holdfast.R
 import com.essam.holdfast.sys.OtherUser
 import com.essam.holdfast.ui.MainActivity
+import java.io.File
 import java.util.concurrent.Callable
+import java.util.concurrent.CompletableFuture
 import java.util.concurrent.FutureTask
 import java.util.concurrent.TimeUnit
 
@@ -118,6 +120,7 @@ class GuardService : Service() {
         }
         when (intent?.action) {
             ACTION_TICK -> handler.post { guard.tick() }
+            ACTION_ALARM -> handler.post { guard.onAlarm() }
             ACTION_OPENED -> handler.post { guard.onOpened() }
             ACTION_AFRESH -> handler.post { guard.lookNow() }
         }
@@ -187,6 +190,12 @@ class GuardService : Service() {
 
         override fun setAnchor(on: Boolean) {
             handler.post { guard.setAnchor(on) }
+        }
+
+        override fun report(): String {
+            val answer = CompletableFuture<File?>()
+            handler.post { guard.report(NotificationWatch.connected) { answer.complete(it) } }
+            return runCatching { answer.get(40, TimeUnit.SECONDS) }.getOrNull()?.path.orEmpty()
         }
     }
 
@@ -310,6 +319,9 @@ class GuardService : Service() {
     companion object {
         /** Have a look, nothing special. */
         const val ACTION_TICK = "com.essam.holdfast.TICK"
+
+        /** The same, from the alarm clock. */
+        const val ACTION_ALARM = "com.essam.holdfast.ALARM"
 
         /** The owner looks at Holdfast. */
         const val ACTION_OPENED = "com.essam.holdfast.OPENED"

@@ -124,9 +124,11 @@ object Sys {
      * How process [pid] of [pkg] ended, or its last one for 0. The public call does the same, but
      * only for users in whose space Holdfast itself is installed.
      */
-    fun lastExit(pkg: String, pid: Int, userId: Int): ApplicationExitInfo? {
-        val slice = call { getExitReasons.invoke(activityManager, pkg, pid, 1, userId) } ?: return null
-        return (slice.javaClass.getMethod("getList").invoke(slice) as List<*>).firstOrNull() as ApplicationExitInfo?
+    fun lastExit(pkg: String, pid: Int, userId: Int): ApplicationExitInfo? = exits(pkg, pid, userId, 1).firstOrNull()
+
+    fun exits(pkg: String, pid: Int, userId: Int, limit: Int): List<ApplicationExitInfo> {
+        val slice = call { getExitReasons.invoke(activityManager, pkg, pid, limit, userId) } ?: return emptyList()
+        return (slice.javaClass.getMethod("getList").invoke(slice) as List<*>).filterIsInstance<ApplicationExitInfo>()
     }
 
     /** Unwraps reflection's wrapper so callers see the real SecurityException. */

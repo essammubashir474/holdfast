@@ -82,6 +82,7 @@ class DebugPorts(context: Context, private val scan: PortScan) {
                     if (!isThisPhone(found.host)) return
                     ours = found.serviceName
                     port.value = found.port
+                    Log.i(Guard.TAG, "the phone announces $type on ${found.port}")
                 }
 
                 override fun onResolveFailed(failed: NsdServiceInfo, error: Int) {
